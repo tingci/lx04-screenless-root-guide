@@ -1,0 +1,172 @@
+[10:43:33] preflight: checking boot + system patch files
+[10:43:33]   D:\lx04\rollback\magisk\fix4_ws_a\out.img sha OK
+[10:43:33]   D:\lx04\rollback\magisk\fix4_ws_b\out.img sha OK
+[10:43:33]   sys_a_patched.bin sha OK
+[10:43:34]   sys_b_patched.bin sha OK
+[10:43:34]   block plan OK (7 ranges/slot, 40960 bytes/slot)
+[10:43:34] preflight OK
+[10:43:34] waiting for BROM device (timeout 1800s) ...
+[10:44:39] BROM/Preloader detected: 0x0003
+Preloader - Status: Waiting for PreLoader VCOM, please reconnect mobile/iot device to brom mode
+Port - Device detected :)
+Preloader - Detected regular mode !
+Preloader - 	CPU:			MT8167/MT8516/MT8362()
+Preloader - 	HW version:		0x0
+Preloader - 	WDT:			0x10007000
+Preloader - 	Uart:			0x11005000
+Preloader - 	Brom payload addr:	0x100a00
+Preloader - 	DA payload addr:	0x201000
+Preloader - 	CQ_DMA addr:		0x10212c00
+Preloader - 	Var1:			0xcc
+Preloader - Disabling Watchdog...
+Preloader - HW code:			0x8167
+Preloader - Target config:		0xe5
+Preloader - 	SBC enabled:		True
+Preloader - 	SLA enabled:		False
+Preloader - 	DAA enabled:		True
+Preloader - 	SWJTAG enabled:		True
+Preloader - 	EPP_PARAM at 0x600 after EMMC_BOOT/SDMMC_BOOT:	False
+Preloader - 	Root cert required:	False
+Preloader - 	Mem read auth:		True
+Preloader - 	Mem write auth:		True
+Preloader - 	Cmd 0xC8 blocked:	True
+Preloader - Get Target info
+Preloader - BROM mode detected.
+Preloader - 	HW subcode:		0x8a00
+Preloader - 	HW Ver:			0xcb00
+Preloader - 	SW Ver:			0x1
+Preloader - ME_ID:			0A22690250F94C3F4AE2D03DE521ECF8
+Preloader - SOC_ID:			0000000000000000000000000000000000000000000000000000000000000000
+Preloader
+Preloader - [LIB]: [33mAuth file is required. Use --auth option.[0m
+DaHandler - Device is protected.
+DaHandler - Device is in BROM-Mode. Bypassing security.
+PLTools - Loading payload from mt8167_payload.bin, 0x264 bytes
+Exploitation - Kamakiri Run
+Exploitation - Done sending payload...
+PLTools - Successfully sent payload: D:\lx04\mtkclient\mtkclient\payloads\mt8167_payload.bin
+Port - Device detected :)
+DAXFlash - Uploading xflash stage 1 from MTK_DA_V5.bin
+XFlashExt - Patching da1 ...
+Mtk - Patched "Patched loader msg" in preloader
+Mtk - Patched "hash_check" in preloader
+Mtk - Patched "Patched loader msg" in preloader
+Mtk - Patched "get_vfy_policy" in preloader
+XFlashExt - Patching da2 ...
+XFlashExt - Security check patched
+XFlashExt - SBC patched to be disabled
+XFlashExt - Register read/write not allowed patched
+DAXFlash - Successfully uploaded stage 1, jumping ..
+Preloader - Jumping to 0x200000
+Preloader - Jumping to 0x200000: ok.
+DAXFlash - Successfully received DA sync
+DAXFlash - Sending emi data ...
+DAXFlash - DRAM setup passed.
+DAXFlash - Sending emi data succeeded.
+DAXFlash - Uploading stage 2...
+DAXFlash - Upload data was accepted. Jumping to stage 2...
+DAXFlash - Boot to succeeded.
+DAXFlash - Successfully uploaded stage 2
+DAXFlash - DA SLA is disabled
+DAXFlash - EMMC FWVer:      0x0
+DAXFlash - EMMC ID:         M62704
+DAXFlash - EMMC CID:        7001004d363237303401377c397a665b
+DAXFlash - EMMC Boot1 Size: 0x200000
+DAXFlash - EMMC Boot2 Size: 0x200000
+DAXFlash - EMMC GP1 Size:   0x0
+DAXFlash - EMMC GP2 Size:   0x0
+DAXFlash - EMMC GP3 Size:   0x0
+DAXFlash - EMMC GP4 Size:   0x0
+DAXFlash - EMMC RPMB Size:  0x80000
+DAXFlash - EMMC USER Size:  0xe2000000
+DAXFlash - Starting DA extensions ...
+DAXFlash - Extensions were accepted. Jumping to extensions...
+DAXFlash - Boot to succeeded.
+DAXFlash - DA Extensions successfully added at 0x4fff0000
+[10:44:43] connected + DA ready
+[10:44:43] flashsize=0xe2000000
+[10:44:44] current GPT partitions: 27, last=flashinfo
+[10:44:44] stage 1: boot_a / boot_b
+[10:44:44] write boot_a @0x4dc0000 len 0x1000000 <- out.img
+
+Done |█---------| 12.5% Write: (0x200000/0x1000000),0.00 MB/s
+Progress: |██--------| 25.0% Write: (0x400000/0x1000000), 1.36 MB/s 08s left 
+Progress: |████------| 37.5% Write: (0x600000/0x1000000), 702.34 KB/s 09s left 
+Progress: |█████-----| 50.0% Write: (0x800000/0x1000000), 707.91 KB/s 08s left 
+Progress: |██████----| 62.5% Write: (0xA00000/0x1000000), 704.68 KB/s 06s left 
+Progress: |████████--| 75.0% Write: (0xC00000/0x1000000), 678.44 KB/s 04s left 
+Progress: |█████████-| 87.5% Write: (0xE00000/0x1000000), 687.36 KB/s 02s left 
+Progress: |██████████| 100.0% Write: (0x1000000/0x1000000), 706.95 KB/s  
+[10:45:08]   OK
+[10:45:08] write boot_b @0x5dc0000 len 0x1000000 <- out.img
+
+Done |█---------| 12.5% Write: (0x200000/0x1000000),0.00 MB/s
+Progress: |██--------| 25.0% Write: (0x400000/0x1000000), 1.35 MB/s 08s left 
+Progress: |████------| 37.5% Write: (0x600000/0x1000000), 670.2 KB/s 10s left 
+Progress: |█████-----| 50.0% Write: (0x800000/0x1000000), 720.68 KB/s 08s left 
+Progress: |██████----| 62.5% Write: (0xA00000/0x1000000), 683.63 KB/s 07s left 
+Progress: |████████--| 75.0% Write: (0xC00000/0x1000000), 694.71 KB/s 04s left 
+Progress: |█████████-| 87.5% Write: (0xE00000/0x1000000), 687.95 KB/s 02s left 
+Progress: |██████████| 100.0% Write: (0x1000000/0x1000000), 702.34 KB/s  
+[10:45:32]   OK
+[10:45:32] stage 2: system_a / system_b diff blocks (adb_keys + prop.default)
+[10:45:32] stage system_a: write 7 diff ranges at base 0xd000000
+[10:45:32] write system_a+0x0 @0xd000000 len 0x2000 <- sys_a_blk000000_2.bin
+
+Done |██████████| 100.0% Write: (0x2000/0x2000),0.00 MB/s
+[10:45:32]   OK
+[10:45:32] write system_a+0x39000 @0xd039000 len 0x3000 <- sys_a_blk000057_3.bin
+
+Done |██████████| 100.0% Write: (0x3000/0x3000),0.00 MB/s
+[10:45:32]   OK
+[10:45:32] write system_a+0x60000 @0xd060000 len 0x1000 <- sys_a_blk000096_1.bin
+
+Done |██████████| 100.0% Write: (0x1000/0x1000),0.00 MB/s
+[10:45:33]   OK
+[10:45:33] write system_a+0x7fff000 @0x14fff000 len 0x1000 <- sys_a_blk032767_1.bin
+
+Done |██████████| 100.0% Write: (0x1000/0x1000),0.00 MB/s
+[10:45:33]   OK
+[10:45:33] write system_a+0x8039000 @0x15039000 len 0x1000 <- sys_a_blk032825_1.bin
+
+Done |██████████| 100.0% Write: (0x1000/0x1000),0.00 MB/s
+[10:45:33]   OK
+[10:45:33] write system_a+0xfffe000 @0x1cffe000 len 0x1000 <- sys_a_blk065534_1.bin
+
+Done |██████████| 100.0% Write: (0x1000/0x1000),0.00 MB/s
+[10:45:33]   OK
+[10:45:33] write system_a+0x30000000 @0x3d000000 len 0x1000 <- sys_a_blk196608_1.bin
+
+Done |██████████| 100.0% Write: (0x1000/0x1000),0.00 MB/s
+[10:45:33]   OK
+[10:45:33] stage system_b: write 7 diff ranges at base 0x45000000
+[10:45:33] write system_b+0x0 @0x45000000 len 0x2000 <- sys_b_blk000000_2.bin
+
+Done |██████████| 100.0% Write: (0x2000/0x2000),0.00 MB/s
+[10:45:33]   OK
+[10:45:33] write system_b+0x39000 @0x45039000 len 0x3000 <- sys_b_blk000057_3.bin
+
+Done |██████████| 100.0% Write: (0x3000/0x3000),0.00 MB/s
+[10:45:33]   OK
+[10:45:33] write system_b+0x60000 @0x45060000 len 0x1000 <- sys_b_blk000096_1.bin
+
+Done |██████████| 100.0% Write: (0x1000/0x1000),0.00 MB/s
+[10:45:33]   OK
+[10:45:33] write system_b+0x7fff000 @0x4cfff000 len 0x1000 <- sys_b_blk032767_1.bin
+
+Done |██████████| 100.0% Write: (0x1000/0x1000),0.00 MB/s
+[10:45:33]   OK
+[10:45:33] write system_b+0x8039000 @0x4d039000 len 0x1000 <- sys_b_blk032825_1.bin
+
+Done |██████████| 100.0% Write: (0x1000/0x1000),0.00 MB/s
+[10:45:33]   OK
+[10:45:33] write system_b+0xfffe000 @0x54ffe000 len 0x1000 <- sys_b_blk065534_1.bin
+
+Done |██████████| 100.0% Write: (0x1000/0x1000),0.00 MB/s
+[10:45:33]   OK
+[10:45:33] write system_b+0x30000000 @0x75000000 len 0x1000 <- sys_b_blk196608_1.bin
+
+Done |██████████| 100.0% Write: (0x1000/0x1000),0.00 MB/s
+[10:45:33]   OK
+[10:45:33] stage reset: shutdown (bootmode=0) -- unplug, wait 5s, replug without key
+[10:45:50] FLASH-ADBFIX DONE

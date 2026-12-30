@@ -1,0 +1,1460 @@
+[03:11:59] preflight: checking rollback inputs
+[03:11:59]   gpt_primary_lx04.bin sha OK
+[03:11:59]   gpt_backup_lx04.bin sha OK
+[03:11:59]   boot_lx04_magisk_a.bin sha OK
+[03:11:59]   boot_lx04_magisk_b.bin sha OK
+[03:11:59]   seccfg_unlocked.bin: lock_state=3 OK
+[03:11:59]   26 partitions to write (skipping ['gpt', 'gpt_backup', 'userdata']), total 2527.5 MB
+[03:11:59] preflight OK
+[03:12:00] waiting for BROM device ...
+[03:13:26] BROM/Preloader detected: 0x0003
+Preloader - Status: Waiting for PreLoader VCOM, please reconnect mobile/iot device to brom mode
+Port - Device detected :)
+Preloader - Detected regular mode !
+Preloader - 	CPU:			MT8167/MT8516/MT8362()
+Preloader - 	HW version:		0x0
+Preloader - 	WDT:			0x10007000
+Preloader - 	Uart:			0x11005000
+Preloader - 	Brom payload addr:	0x100a00
+Preloader - 	DA payload addr:	0x201000
+Preloader - 	CQ_DMA addr:		0x10212c00
+Preloader - 	Var1:			0xcc
+Preloader - Disabling Watchdog...
+Preloader - HW code:			0x8167
+Preloader - Target config:		0xe5
+Preloader - 	SBC enabled:		True
+Preloader - 	SLA enabled:		False
+Preloader - 	DAA enabled:		True
+Preloader - 	SWJTAG enabled:		True
+Preloader - 	EPP_PARAM at 0x600 after EMMC_BOOT/SDMMC_BOOT:	False
+Preloader - 	Root cert required:	False
+Preloader - 	Mem read auth:		True
+Preloader - 	Mem write auth:		True
+Preloader - 	Cmd 0xC8 blocked:	True
+Preloader - Get Target info
+Preloader - BROM mode detected.
+Preloader - 	HW subcode:		0x8a00
+Preloader - 	HW Ver:			0xcb00
+Preloader - 	SW Ver:			0x1
+Preloader - ME_ID:			0A22690250F94C3F4AE2D03DE521ECF8
+Preloader - SOC_ID:			0000000000000000000000000000000000000000000000000000000000000000
+Preloader
+Preloader - [LIB]: [33mAuth file is required. Use --auth option.[0m
+DaHandler - Device is protected.
+DaHandler - Device is in BROM-Mode. Bypassing security.
+PLTools - Loading payload from mt8167_payload.bin, 0x264 bytes
+Exploitation - Kamakiri Run
+Exploitation - Done sending payload...
+PLTools - Successfully sent payload: D:\lx04\mtkclient\mtkclient\payloads\mt8167_payload.bin
+Port - Device detected :)
+DAXFlash - Uploading xflash stage 1 from MTK_DA_V5.bin
+XFlashExt - Patching da1 ...
+Mtk - Patched "Patched loader msg" in preloader
+Mtk - Patched "hash_check" in preloader
+Mtk - Patched "Patched loader msg" in preloader
+Mtk - Patched "get_vfy_policy" in preloader
+XFlashExt - Patching da2 ...
+XFlashExt - Security check patched
+XFlashExt - SBC patched to be disabled
+XFlashExt - Register read/write not allowed patched
+DAXFlash - Successfully uploaded stage 1, jumping ..
+Preloader - Jumping to 0x200000
+Preloader - Jumping to 0x200000: ok.
+DAXFlash - Successfully received DA sync
+DAXFlash - Sending emi data ...
+DAXFlash - DRAM setup passed.
+DAXFlash - Sending emi data succeeded.
+DAXFlash - Uploading stage 2...
+DAXFlash - Upload data was accepted. Jumping to stage 2...
+DAXFlash - Boot to succeeded.
+DAXFlash - Successfully uploaded stage 2
+DAXFlash - DA SLA is disabled
+DAXFlash - EMMC FWVer:      0x0
+DAXFlash - EMMC ID:         M62704
+DAXFlash - EMMC CID:        7001004d363237303401377c397a665b
+DAXFlash - EMMC Boot1 Size: 0x200000
+DAXFlash - EMMC Boot2 Size: 0x200000
+DAXFlash - EMMC GP1 Size:   0x0
+DAXFlash - EMMC GP2 Size:   0x0
+DAXFlash - EMMC GP3 Size:   0x0
+DAXFlash - EMMC GP4 Size:   0x0
+DAXFlash - EMMC RPMB Size:  0x80000
+DAXFlash - EMMC USER Size:  0xe2000000
+DAXFlash - Starting DA extensions ...
+DAXFlash - Extensions were accepted. Jumping to extensions...
+DAXFlash - Boot to succeeded.
+DAXFlash - DA Extensions successfully added at 0x4fff0000
+[03:13:31] connected + DA ready
+[03:13:31] flashsize=0xe2000000
+[03:13:31] current GPT partitions: 26
+[03:13:31] stage GPT: write backup GPT
+
+Done |██████████| 100.0% Write: (0x4000/0x4000),0.00 MB/s
+
+Done |██████████| 100.0% Write: (0x200/0x200),0.00 MB/s
+[03:13:31]   backup GPT OK
+[03:13:31] stage GPT: write primary GPT
+
+Done |██████████| 100.0% Write: (0x4400/0x4400),0.00 MB/s
+[03:13:31]   primary GPT OK
+[03:13:32] new GPT partitions: 27, last=flashinfo
+[03:13:32] stage partitions: write 22 factory partitions
+[03:13:32] write boot_a @0x4dc0000 len 0x1000000 <- boot_lx04_magisk_a.bin
+
+Done |█---------| 12.5% Write: (0x200000/0x1000000),0.00 MB/s
+Progress: |██--------| 25.0% Write: (0x400000/0x1000000), 1.23 MB/s 09s left 
+Progress: |████------| 37.5% Write: (0x600000/0x1000000), 706.55 KB/s 10s left 
+Progress: |█████-----| 50.0% Write: (0x800000/0x1000000), 715.54 KB/s 09s left 
+Progress: |██████----| 62.5% Write: (0xA00000/0x1000000), 679.99 KB/s 07s left 
+Progress: |████████--| 75.0% Write: (0xC00000/0x1000000), 650.56 KB/s 05s left 
+Progress: |█████████-| 87.5% Write: (0xE00000/0x1000000), 687.22 KB/s 02s left 
+Progress: |██████████| 100.0% Write: (0x1000000/0x1000000), 690.51 KB/s  
+[03:13:56]   OK
+[03:13:57] write boot_b @0x5dc0000 len 0x1000000 <- boot_lx04_magisk_b.bin
+
+Done |█---------| 12.5% Write: (0x200000/0x1000000),0.00 MB/s
+Progress: |██--------| 25.0% Write: (0x400000/0x1000000), 1.31 MB/s 09s left 
+Progress: |████------| 37.5% Write: (0x600000/0x1000000), 657.82 KB/s 10s left 
+Progress: |█████-----| 50.0% Write: (0x800000/0x1000000), 677.97 KB/s 09s left 
+Progress: |██████----| 62.5% Write: (0xA00000/0x1000000), 674.45 KB/s 07s left 
+Progress: |████████--| 75.0% Write: (0xC00000/0x1000000), 685.56 KB/s 05s left 
+Progress: |█████████-| 87.5% Write: (0xE00000/0x1000000), 748.13 KB/s 02s left 
+Progress: |██████████| 100.0% Write: (0x1000000/0x1000000), 787.64 KB/s  
+[03:14:20]   OK
+[03:14:21] write dkb @0xad40000 len 0x200000 <- dkb.bin
+
+Done |██████████| 100.0% Write: (0x200000/0x200000),0.00 MB/s
+[03:14:24]   OK
+[03:14:24] write expdb @0x9640000 len 0xa00000 <- expdb.bin
+
+Done |██--------| 20.0% Write: (0x200000/0xA00000),0.00 MB/s
+Progress: |████------| 40.0% Write: (0x400000/0xA00000), 1.45 MB/s 04s left 
+Progress: |██████----| 60.0% Write: (0x600000/0xA00000), 729.88 KB/s 03s left 
+Progress: |████████--| 80.0% Write: (0x800000/0xA00000), 738.9 KB/s 02s left 
+Progress: |██████████| 100.0% Write: (0xA00000/0xA00000), 713.03 KB/s  
+[03:14:38]   OK
+[03:14:39] write flashinfo @0xe0f80000 len 0x1000000 <- flashinfo.bin
+
+Done |█---------| 12.5% Write: (0x200000/0x1000000),0.00 MB/s
+Progress: |██--------| 25.0% Write: (0x400000/0x1000000), 1.32 MB/s 08s left 
+Progress: |████------| 37.5% Write: (0x600000/0x1000000), 681.59 KB/s 10s left 
+Progress: |█████-----| 50.0% Write: (0x800000/0x1000000), 672.44 KB/s 09s left 
+Progress: |██████----| 62.5% Write: (0xA00000/0x1000000), 650.54 KB/s 07s left 
+Progress: |████████--| 75.0% Write: (0xC00000/0x1000000), 696.8 KB/s 05s left 
+Progress: |█████████-| 87.5% Write: (0xE00000/0x1000000), 682.17 KB/s 02s left 
+Progress: |██████████| 100.0% Write: (0x1000000/0x1000000), 651.98 KB/s  
+[03:15:03]   OK
+[03:15:04] write frp @0xa040000 len 0x100000 <- frp.bin
+
+Done |██████████| 100.0% Write: (0x100000/0x100000),0.00 MB/s
+[03:15:05]   OK
+[03:15:06] write kb @0xab40000 len 0x200000 <- kb.bin
+
+Done |██████████| 100.0% Write: (0x200000/0x200000),0.00 MB/s
+[03:15:09]   OK
+[03:15:10] write lk_a @0x4cc0000 len 0x80000 <- lk_a.bin
+
+Done |██████████| 100.0% Write: (0x80000/0x80000),0.00 MB/s
+[03:15:10]   OK
+[03:15:11] write lk_b @0x4d40000 len 0x80000 <- lk_b.bin
+
+Done |██████████| 100.0% Write: (0x80000/0x80000),0.00 MB/s
+[03:15:12]   OK
+[03:15:12] write logo @0x6e40000 len 0x800000 <- logo.bin
+
+Done |██--------| 25.0% Write: (0x200000/0x800000),0.00 MB/s
+Progress: |█████-----| 50.0% Write: (0x400000/0x800000), 1.27 MB/s 03s left 
+Progress: |████████--| 75.0% Write: (0x600000/0x800000), 641.04 KB/s 02s left 
+Progress: |██████████| 100.0% Write: (0x800000/0x800000), 631.17 KB/s  
+[03:15:25]   OK
+[03:15:26] write metadata @0xaf40000 len 0x20c0000 <- metadata.bin
+
+Done |█---------| 6.1% Write: (0x200000/0x20C0000),0.00 MB/s
+Progress: |█---------| 12.2% Write: (0x400000/0x20C0000), 1.22 MB/s 23s left 
+Progress: |██--------| 18.3% Write: (0x600000/0x20C0000), 634.63 KB/s 28s left 
+Progress: |██--------| 24.4% Write: (0x800000/0x20C0000), 622.19 KB/s 30s left 
+Progress: |███-------| 30.5% Write: (0xA00000/0x20C0000), 641.25 KB/s 29s left 
+Progress: |████------| 36.6% Write: (0xC00000/0x20C0000), 632.75 KB/s 28s left 
+Progress: |████------| 42.7% Write: (0xE00000/0x20C0000), 617.28 KB/s 26s left 
+Progress: |█████-----| 48.9% Write: (0x1000000/0x20C0000), 656.3 KB/s 23s left 
+Progress: |█████-----| 55.0% Write: (0x1200000/0x20C0000), 681.46 KB/s 21s left 
+Progress: |██████----| 61.1% Write: (0x1400000/0x20C0000), 624.35 KB/s 18s left 
+Progress: |███████---| 67.2% Write: (0x1600000/0x20C0000), 668.29 KB/s 15s left 
+Progress: |███████---| 73.3% Write: (0x1800000/0x20C0000), 705.53 KB/s 12s left 
+Progress: |████████--| 79.4% Write: (0x1A00000/0x20C0000), 723.25 KB/s 09s left 
+Progress: |█████████-| 85.5% Write: (0x1C00000/0x20C0000), 718.63 KB/s 06s left 
+Progress: |█████████-| 91.6% Write: (0x1E00000/0x20C0000), 712.64 KB/s 03s left 
+Progress: |██████████| 97.7% Write: (0x2000000/0x20C0000), 721.5 KB/s 01s left 
+Progress: |██████████| 100.0% Write: (0x20C0000/0x20C0000), 273.3 KB/s  
+[03:16:16]   OK
+[03:16:16] write odmdtbo_a @0x7640000 len 0x1000000 <- odmdtbo_a.bin
+
+Done |█---------| 12.5% Write: (0x200000/0x1000000),0.00 MB/s
+Progress: |██--------| 25.0% Write: (0x400000/0x1000000), 1.47 MB/s 08s left 
+Progress: |████------| 37.5% Write: (0x600000/0x1000000), 710.81 KB/s 09s left 
+Progress: |█████-----| 50.0% Write: (0x800000/0x1000000), 677.15 KB/s 08s left 
+Progress: |██████----| 62.5% Write: (0xA00000/0x1000000), 652.33 KB/s 07s left 
+Progress: |████████--| 75.0% Write: (0xC00000/0x1000000), 634.92 KB/s 04s left 
+Progress: |█████████-| 87.5% Write: (0xE00000/0x1000000), 612.31 KB/s 02s left 
+Progress: |██████████| 100.0% Write: (0x1000000/0x1000000), 637.72 KB/s  
+[03:16:41]   OK
+[03:16:41] write odmdtbo_b @0x8640000 len 0x1000000 <- odmdtbo_b.bin
+
+Done |█---------| 12.5% Write: (0x200000/0x1000000),0.00 MB/s
+Progress: |██--------| 25.0% Write: (0x400000/0x1000000), 1.23 MB/s 09s left 
+Progress: |████------| 37.5% Write: (0x600000/0x1000000), 660.76 KB/s 10s left 
+Progress: |█████-----| 50.0% Write: (0x800000/0x1000000), 636.69 KB/s 09s left 
+Progress: |██████----| 62.5% Write: (0xA00000/0x1000000), 629.86 KB/s 07s left 
+Progress: |████████--| 75.0% Write: (0xC00000/0x1000000), 655.71 KB/s 05s left 
+Progress: |█████████-| 87.5% Write: (0xE00000/0x1000000), 651.87 KB/s 02s left 
+Progress: |██████████| 100.0% Write: (0x1000000/0x1000000), 640.7 KB/s  
+[03:17:07]   OK
+[03:17:07] write persist @0x1c80000 len 0x3000000 <- persist.bin
+
+Done |----------| 4.2% Write: (0x200000/0x3000000),0.00 MB/s
+Progress: |█---------| 8.3% Write: (0x400000/0x3000000), 1.24 MB/s 35s left 
+Progress: |█---------| 12.5% Write: (0x600000/0x3000000), 636.98 KB/s 44s left 
+Progress: |██--------| 16.7% Write: (0x800000/0x3000000), 668.85 KB/s 47s left 
+Progress: |██--------| 20.8% Write: (0xA00000/0x3000000), 644.14 KB/s 48s left 
+Progress: |██--------| 25.0% Write: (0xC00000/0x3000000), 673.37 KB/s 47s left 
+Progress: |███-------| 29.2% Write: (0xE00000/0x3000000), 620.63 KB/s 46s left 
+Progress: |███-------| 33.3% Write: (0x1000000/0x3000000), 625.97 KB/s 44s left 
+Progress: |████------| 37.5% Write: (0x1200000/0x3000000), 649.36 KB/s 42s left 
+Progress: |████------| 41.7% Write: (0x1400000/0x3000000), 691.5 KB/s 39s left 
+Progress: |█████-----| 45.8% Write: (0x1600000/0x3000000), 671.35 KB/s 37s left 
+Progress: |█████-----| 50.0% Write: (0x1800000/0x3000000), 670.51 KB/s 34s left 
+Progress: |█████-----| 54.2% Write: (0x1A00000/0x3000000), 655.71 KB/s 31s left 
+Progress: |██████----| 58.3% Write: (0x1C00000/0x3000000), 668.99 KB/s 29s left 
+Progress: |██████----| 62.5% Write: (0x1E00000/0x3000000), 676.36 KB/s 26s left 
+Progress: |███████---| 66.7% Write: (0x2000000/0x3000000), 667.11 KB/s 23s left 
+Progress: |███████---| 70.8% Write: (0x2200000/0x3000000), 672.09 KB/s 20s left 
+Progress: |████████--| 75.0% Write: (0x2400000/0x3000000), 670.82 KB/s 17s left 
+Progress: |████████--| 79.2% Write: (0x2600000/0x3000000), 685.94 KB/s 14s left 
+Progress: |████████--| 83.3% Write: (0x2800000/0x3000000), 724.52 KB/s 11s left 
+Progress: |█████████-| 87.5% Write: (0x2A00000/0x3000000), 669.43 KB/s 08s left 
+Progress: |█████████-| 91.7% Write: (0x2C00000/0x3000000), 684.66 KB/s 05s left 
+Progress: |██████████| 95.8% Write: (0x2E00000/0x3000000), 691.16 KB/s 02s left 
+Progress: |██████████| 100.0% Write: (0x3000000/0x3000000), 685.81 KB/s  
+[03:18:21]   OK
+[03:18:22] write protect1 @0x880000 len 0xa00000 <- protect1.bin
+
+Done |██--------| 20.0% Write: (0x200000/0xA00000),0.00 MB/s
+Progress: |████------| 40.0% Write: (0x400000/0xA00000), 1.3 MB/s 04s left 
+Progress: |██████----| 60.0% Write: (0x600000/0xA00000), 661.66 KB/s 04s left 
+Progress: |████████--| 80.0% Write: (0x800000/0xA00000), 664.29 KB/s 02s left 
+Progress: |██████████| 100.0% Write: (0xA00000/0xA00000), 677.7 KB/s  
+[03:18:37]   OK
+[03:18:38] write protect2 @0x1280000 len 0xa00000 <- protect2.bin
+
+Done |██--------| 20.0% Write: (0x200000/0xA00000),0.00 MB/s
+Progress: |████------| 40.0% Write: (0x400000/0xA00000), 1.28 MB/s 04s left 
+Progress: |██████----| 60.0% Write: (0x600000/0xA00000), 646.12 KB/s 04s left 
+Progress: |████████--| 80.0% Write: (0x800000/0xA00000), 656.98 KB/s 02s left 
+Progress: |██████████| 100.0% Write: (0xA00000/0xA00000), 641.33 KB/s  
+[03:18:53]   OK
+[03:18:54] write system_a @0xd000000 len 0x38000000 <- system_a.bin
+
+Done |----------| 0.2% Write: (0x200000/0x38000000),0.00 MB/s
+Progress: |----------| 0.4% Write: (0x400000/0x38000000), 1.27 MB/s 11m:36s left 
+Progress: |----------| 0.7% Write: (0x600000/0x38000000), 649.87 KB/s 15m:30s left 
+Progress: |----------| 0.9% Write: (0x800000/0x38000000), 645.21 KB/s 17m:28s left 
+Progress: |----------| 1.1% Write: (0xA00000/0x38000000), 656.31 KB/s 18m:33s left 
+Progress: |----------| 1.3% Write: (0xC00000/0x38000000), 644.58 KB/s 19m:20s left 
+Progress: |----------| 1.6% Write: (0xE00000/0x38000000), 659.91 KB/s 19m:47s left 
+Progress: |----------| 1.8% Write: (0x1000000/0x38000000), 647.63 KB/s 20m:10s left 
+Progress: |----------| 2.0% Write: (0x1200000/0x38000000), 672.48 KB/s 20m:22s left 
+Progress: |----------| 2.2% Write: (0x1400000/0x38000000), 664.14 KB/s 20m:32s left 
+Progress: |----------| 2.5% Write: (0x1600000/0x38000000), 647.74 KB/s 20m:43s left 
+Progress: |----------| 2.7% Write: (0x1800000/0x38000000), 648.13 KB/s 20m:52s left 
+Progress: |----------| 2.9% Write: (0x1A00000/0x38000000), 661.63 KB/s 20m:56s left 
+Progress: |----------| 3.1% Write: (0x1C00000/0x38000000), 658.02 KB/s 21m:00s left 
+Progress: |----------| 3.3% Write: (0x1E00000/0x38000000), 644.4 KB/s 21m:05s left 
+Progress: |----------| 3.6% Write: (0x2000000/0x38000000), 677.51 KB/s 21m:05s left 
+Progress: |----------| 3.8% Write: (0x2200000/0x38000000), 661.78 KB/s 21m:06s left 
+Progress: |----------| 4.0% Write: (0x2400000/0x38000000), 685.06 KB/s 21m:05s left 
+Progress: |----------| 4.2% Write: (0x2600000/0x38000000), 641.92 KB/s 21m:07s left 
+Progress: |----------| 4.5% Write: (0x2800000/0x38000000), 649.73 KB/s 21m:09s left 
+Progress: |----------| 4.7% Write: (0x2A00000/0x38000000), 657.65 KB/s 21m:09s left 
+Progress: |----------| 4.9% Write: (0x2C00000/0x38000000), 674.29 KB/s 21m:07s left 
+Progress: |█---------| 5.1% Write: (0x2E00000/0x38000000), 669.9 KB/s 21m:05s left 
+Progress: |█---------| 5.4% Write: (0x3000000/0x38000000), 663.69 KB/s 21m:04s left 
+Progress: |█---------| 5.6% Write: (0x3200000/0x38000000), 676.88 KB/s 21m:02s left 
+Progress: |█---------| 5.8% Write: (0x3400000/0x38000000), 652.49 KB/s 21m:02s left 
+Progress: |█---------| 6.0% Write: (0x3600000/0x38000000), 686.85 KB/s 20m:58s left 
+Progress: |█---------| 6.2% Write: (0x3800000/0x38000000), 703.93 KB/s 20m:54s left 
+Progress: |█---------| 6.5% Write: (0x3A00000/0x38000000), 666.9 KB/s 20m:52s left 
+Progress: |█---------| 6.7% Write: (0x3C00000/0x38000000), 647.49 KB/s 20m:52s left 
+Progress: |█---------| 6.9% Write: (0x3E00000/0x38000000), 667.3 KB/s 20m:50s left 
+Progress: |█---------| 7.1% Write: (0x4000000/0x38000000), 666.42 KB/s 20m:48s left 
+Progress: |█---------| 7.4% Write: (0x4200000/0x38000000), 684.28 KB/s 20m:45s left 
+Progress: |█---------| 7.6% Write: (0x4400000/0x38000000), 655.64 KB/s 20m:43s left 
+Progress: |█---------| 7.8% Write: (0x4600000/0x38000000), 656.12 KB/s 20m:42s left 
+Progress: |█---------| 8.0% Write: (0x4800000/0x38000000), 667.54 KB/s 20m:39s left 
+Progress: |█---------| 8.3% Write: (0x4A00000/0x38000000), 664.14 KB/s 20m:37s left 
+Progress: |█---------| 8.5% Write: (0x4C00000/0x38000000), 695.28 KB/s 20m:33s left 
+Progress: |█---------| 8.7% Write: (0x4E00000/0x38000000), 771.66 KB/s 20m:27s left 
+Progress: |█---------| 8.9% Write: (0x5000000/0x38000000), 702.7 KB/s 20m:23s left 
+Progress: |█---------| 9.2% Write: (0x5200000/0x38000000), 731.39 KB/s 20m:18s left 
+Progress: |█---------| 9.4% Write: (0x5400000/0x38000000), 728.58 KB/s 20m:13s left 
+Progress: |█---------| 9.6% Write: (0x5600000/0x38000000), 741.81 KB/s 20m:08s left 
+Progress: |█---------| 9.8% Write: (0x5800000/0x38000000), 702.46 KB/s 20m:04s left 
+Progress: |█---------| 10.0% Write: (0x5A00000/0x38000000), 707.12 KB/s 20m:01s left 
+Progress: |█---------| 10.3% Write: (0x5C00000/0x38000000), 699.17 KB/s 19m:57s left 
+Progress: |█---------| 10.5% Write: (0x5E00000/0x38000000), 700.17 KB/s 19m:54s left 
+Progress: |█---------| 10.7% Write: (0x6000000/0x38000000), 760.1 KB/s 19m:48s left 
+Progress: |█---------| 10.9% Write: (0x6200000/0x38000000), 697.51 KB/s 19m:45s left 
+Progress: |█---------| 11.2% Write: (0x6400000/0x38000000), 679.29 KB/s 19m:42s left 
+Progress: |█---------| 11.4% Write: (0x6600000/0x38000000), 696.76 KB/s 19m:39s left 
+Progress: |█---------| 11.6% Write: (0x6800000/0x38000000), 693.39 KB/s 19m:36s left 
+Progress: |█---------| 11.8% Write: (0x6A00000/0x38000000), 681.49 KB/s 19m:33s left 
+Progress: |█---------| 12.1% Write: (0x6C00000/0x38000000), 686.44 KB/s 19m:31s left 
+Progress: |█---------| 12.3% Write: (0x6E00000/0x38000000), 686.95 KB/s 19m:28s left 
+Progress: |█---------| 12.5% Write: (0x7000000/0x38000000), 707.44 KB/s 19m:24s left 
+Progress: |█---------| 12.7% Write: (0x7200000/0x38000000), 738.8 KB/s 19m:20s left 
+Progress: |█---------| 12.9% Write: (0x7400000/0x38000000), 697.15 KB/s 19m:17s left 
+Progress: |█---------| 13.2% Write: (0x7600000/0x38000000), 706.53 KB/s 19m:13s left 
+Progress: |█---------| 13.4% Write: (0x7800000/0x38000000), 706.05 KB/s 19m:10s left 
+Progress: |█---------| 13.6% Write: (0x7A00000/0x38000000), 709.87 KB/s 19m:06s left 
+Progress: |█---------| 13.8% Write: (0x7C00000/0x38000000), 704.67 KB/s 19m:03s left 
+Progress: |█---------| 14.1% Write: (0x7E00000/0x38000000), 690.84 KB/s 19m:00s left 
+Progress: |█---------| 14.3% Write: (0x8000000/0x38000000), 702.1 KB/s 18m:57s left 
+Progress: |█---------| 14.5% Write: (0x8200000/0x38000000), 734.47 KB/s 18m:53s left 
+Progress: |█---------| 14.7% Write: (0x8400000/0x38000000), 693.64 KB/s 18m:50s left 
+Progress: |█---------| 15.0% Write: (0x8600000/0x38000000), 742.72 KB/s 18m:46s left 
+Progress: |██--------| 15.2% Write: (0x8800000/0x38000000), 739.18 KB/s 18m:42s left 
+Progress: |██--------| 15.4% Write: (0x8A00000/0x38000000), 768.57 KB/s 18m:37s left 
+Progress: |██--------| 15.6% Write: (0x8C00000/0x38000000), 799.0 KB/s 18m:32s left 
+Progress: |██--------| 15.8% Write: (0x8E00000/0x38000000), 789.96 KB/s 18m:27s left 
+Progress: |██--------| 16.1% Write: (0x9000000/0x38000000), 727.82 KB/s 18m:24s left 
+Progress: |██--------| 16.3% Write: (0x9200000/0x38000000), 772.79 KB/s 18m:19s left 
+Progress: |██--------| 16.5% Write: (0x9400000/0x38000000), 724.96 KB/s 18m:16s left 
+Progress: |██--------| 16.7% Write: (0x9600000/0x38000000), 780.45 KB/s 18m:11s left 
+Progress: |██--------| 17.0% Write: (0x9800000/0x38000000), 745.73 KB/s 18m:08s left 
+Progress: |██--------| 17.2% Write: (0x9A00000/0x38000000), 765.56 KB/s 18m:03s left 
+Progress: |██--------| 17.4% Write: (0x9C00000/0x38000000), 783.69 KB/s 17m:59s left 
+Progress: |██--------| 17.6% Write: (0x9E00000/0x38000000), 740.78 KB/s 17m:55s left 
+Progress: |██--------| 17.9% Write: (0xA000000/0x38000000), 709.4 KB/s 17m:52s left 
+Progress: |██--------| 18.1% Write: (0xA200000/0x38000000), 714.45 KB/s 17m:49s left 
+Progress: |██--------| 18.3% Write: (0xA400000/0x38000000), 762.89 KB/s 17m:45s left 
+Progress: |██--------| 18.5% Write: (0xA600000/0x38000000), 760.86 KB/s 17m:41s left 
+Progress: |██--------| 18.8% Write: (0xA800000/0x38000000), 756.62 KB/s 17m:38s left 
+Progress: |██--------| 19.0% Write: (0xAA00000/0x38000000), 720.92 KB/s 17m:34s left 
+Progress: |██--------| 19.2% Write: (0xAC00000/0x38000000), 735.69 KB/s 17m:31s left 
+Progress: |██--------| 19.4% Write: (0xAE00000/0x38000000), 753.97 KB/s 17m:27s left 
+Progress: |██--------| 19.6% Write: (0xB000000/0x38000000), 747.25 KB/s 17m:24s left 
+Progress: |██--------| 19.9% Write: (0xB200000/0x38000000), 748.62 KB/s 17m:20s left 
+Progress: |██--------| 20.1% Write: (0xB400000/0x38000000), 745.16 KB/s 17m:17s left 
+Progress: |██--------| 20.3% Write: (0xB600000/0x38000000), 714.35 KB/s 17m:14s left 
+Progress: |██--------| 20.5% Write: (0xB800000/0x38000000), 727.29 KB/s 17m:11s left 
+Progress: |██--------| 20.8% Write: (0xBA00000/0x38000000), 742.79 KB/s 17m:07s left 
+Progress: |██--------| 21.0% Write: (0xBC00000/0x38000000), 713.44 KB/s 17m:04s left 
+Progress: |██--------| 21.2% Write: (0xBE00000/0x38000000), 749.98 KB/s 17m:01s left 
+Progress: |██--------| 21.4% Write: (0xC000000/0x38000000), 726.49 KB/s 16m:57s left 
+Progress: |██--------| 21.7% Write: (0xC200000/0x38000000), 723.43 KB/s 16m:54s left 
+Progress: |██--------| 21.9% Write: (0xC400000/0x38000000), 715.14 KB/s 16m:51s left 
+Progress: |██--------| 22.1% Write: (0xC600000/0x38000000), 726.49 KB/s 16m:48s left 
+Progress: |██--------| 22.3% Write: (0xC800000/0x38000000), 726.47 KB/s 16m:45s left 
+Progress: |██--------| 22.5% Write: (0xCA00000/0x38000000), 727.93 KB/s 16m:42s left 
+Progress: |██--------| 22.8% Write: (0xCC00000/0x38000000), 721.61 KB/s 16m:39s left 
+Progress: |██--------| 23.0% Write: (0xCE00000/0x38000000), 725.06 KB/s 16m:36s left 
+Progress: |██--------| 23.2% Write: (0xD000000/0x38000000), 752.76 KB/s 16m:32s left 
+Progress: |██--------| 23.4% Write: (0xD200000/0x38000000), 764.93 KB/s 16m:29s left 
+Progress: |██--------| 23.7% Write: (0xD400000/0x38000000), 755.55 KB/s 16m:25s left 
+Progress: |██--------| 23.9% Write: (0xD600000/0x38000000), 759.49 KB/s 16m:22s left 
+Progress: |██--------| 24.1% Write: (0xD800000/0x38000000), 753.66 KB/s 16m:18s left 
+Progress: |██--------| 24.3% Write: (0xDA00000/0x38000000), 737.74 KB/s 16m:15s left 
+Progress: |██--------| 24.6% Write: (0xDC00000/0x38000000), 743.2 KB/s 16m:12s left 
+Progress: |██--------| 24.8% Write: (0xDE00000/0x38000000), 742.95 KB/s 16m:09s left 
+Progress: |██--------| 25.0% Write: (0xE000000/0x38000000), 746.02 KB/s 16m:05s left 
+Progress: |███-------| 25.2% Write: (0xE200000/0x38000000), 737.22 KB/s 16m:02s left 
+Progress: |███-------| 25.4% Write: (0xE400000/0x38000000), 738.15 KB/s 15m:59s left 
+Progress: |███-------| 25.7% Write: (0xE600000/0x38000000), 748.9 KB/s 15m:56s left 
+Progress: |███-------| 25.9% Write: (0xE800000/0x38000000), 754.02 KB/s 15m:53s left 
+Progress: |███-------| 26.1% Write: (0xEA00000/0x38000000), 765.42 KB/s 15m:49s left 
+Progress: |███-------| 26.3% Write: (0xEC00000/0x38000000), 769.65 KB/s 15m:46s left 
+Progress: |███-------| 26.6% Write: (0xEE00000/0x38000000), 773.67 KB/s 15m:42s left 
+Progress: |███-------| 26.8% Write: (0xF000000/0x38000000), 743.28 KB/s 15m:39s left 
+Progress: |███-------| 27.0% Write: (0xF200000/0x38000000), 760.8 KB/s 15m:36s left 
+Progress: |███-------| 27.2% Write: (0xF400000/0x38000000), 763.03 KB/s 15m:32s left 
+Progress: |███-------| 27.5% Write: (0xF600000/0x38000000), 758.22 KB/s 15m:29s left 
+Progress: |███-------| 27.7% Write: (0xF800000/0x38000000), 762.08 KB/s 15m:26s left 
+Progress: |███-------| 27.9% Write: (0xFA00000/0x38000000), 772.99 KB/s 15m:22s left 
+Progress: |███-------| 28.1% Write: (0xFC00000/0x38000000), 763.11 KB/s 15m:19s left 
+Progress: |███-------| 28.3% Write: (0xFE00000/0x38000000), 750.38 KB/s 15m:16s left 
+Progress: |███-------| 28.6% Write: (0x10000000/0x38000000), 754.26 KB/s 15m:13s left 
+Progress: |███-------| 28.8% Write: (0x10200000/0x38000000), 747.0 KB/s 15m:10s left 
+Progress: |███-------| 29.0% Write: (0x10400000/0x38000000), 742.8 KB/s 15m:06s left 
+Progress: |███-------| 29.2% Write: (0x10600000/0x38000000), 727.33 KB/s 15m:04s left 
+Progress: |███-------| 29.5% Write: (0x10800000/0x38000000), 741.27 KB/s 15m:00s left 
+Progress: |███-------| 29.7% Write: (0x10A00000/0x38000000), 734.6 KB/s 14m:57s left 
+Progress: |███-------| 29.9% Write: (0x10C00000/0x38000000), 755.01 KB/s 14m:54s left 
+Progress: |███-------| 30.1% Write: (0x10E00000/0x38000000), 792.2 KB/s 14m:51s left 
+Progress: |███-------| 30.4% Write: (0x11000000/0x38000000), 763.98 KB/s 14m:48s left 
+Progress: |███-------| 30.6% Write: (0x11200000/0x38000000), 715.49 KB/s 14m:45s left 
+Progress: |███-------| 30.8% Write: (0x11400000/0x38000000), 744.95 KB/s 14m:42s left 
+Progress: |███-------| 31.0% Write: (0x11600000/0x38000000), 735.16 KB/s 14m:39s left 
+Progress: |███-------| 31.2% Write: (0x11800000/0x38000000), 694.29 KB/s 14m:36s left 
+Progress: |███-------| 31.5% Write: (0x11A00000/0x38000000), 688.66 KB/s 14m:34s left 
+Progress: |███-------| 31.7% Write: (0x11C00000/0x38000000), 718.28 KB/s 14m:31s left 
+Progress: |███-------| 31.9% Write: (0x11E00000/0x38000000), 708.62 KB/s 14m:28s left 
+Progress: |███-------| 32.1% Write: (0x12000000/0x38000000), 776.56 KB/s 14m:25s left 
+Progress: |███-------| 32.4% Write: (0x12200000/0x38000000), 781.85 KB/s 14m:21s left 
+Progress: |███-------| 32.6% Write: (0x12400000/0x38000000), 768.17 KB/s 14m:18s left 
+Progress: |███-------| 32.8% Write: (0x12600000/0x38000000), 798.89 KB/s 14m:15s left 
+Progress: |███-------| 33.0% Write: (0x12800000/0x38000000), 771.23 KB/s 14m:11s left 
+Progress: |███-------| 33.3% Write: (0x12A00000/0x38000000), 710.66 KB/s 14m:09s left 
+Progress: |███-------| 33.5% Write: (0x12C00000/0x38000000), 712.54 KB/s 14m:06s left 
+Progress: |███-------| 33.7% Write: (0x12E00000/0x38000000), 704.24 KB/s 14m:03s left 
+Progress: |███-------| 33.9% Write: (0x13000000/0x38000000), 691.16 KB/s 14m:01s left 
+Progress: |███-------| 34.2% Write: (0x13200000/0x38000000), 707.65 KB/s 13m:58s left 
+Progress: |███-------| 34.4% Write: (0x13400000/0x38000000), 692.24 KB/s 13m:55s left 
+Progress: |███-------| 34.6% Write: (0x13600000/0x38000000), 720.24 KB/s 13m:52s left 
+Progress: |███-------| 34.8% Write: (0x13800000/0x38000000), 730.8 KB/s 13m:50s left 
+Progress: |████------| 35.0% Write: (0x13A00000/0x38000000), 701.09 KB/s 13m:47s left 
+Progress: |████------| 35.3% Write: (0x13C00000/0x38000000), 710.07 KB/s 13m:44s left 
+Progress: |████------| 35.5% Write: (0x13E00000/0x38000000), 695.79 KB/s 13m:41s left 
+Progress: |████------| 35.7% Write: (0x14000000/0x38000000), 705.73 KB/s 13m:39s left 
+Progress: |████------| 35.9% Write: (0x14200000/0x38000000), 709.79 KB/s 13m:36s left 
+Progress: |████------| 36.2% Write: (0x14400000/0x38000000), 693.6 KB/s 13m:33s left 
+Progress: |████------| 36.4% Write: (0x14600000/0x38000000), 700.94 KB/s 13m:31s left 
+Progress: |████------| 36.6% Write: (0x14800000/0x38000000), 701.64 KB/s 13m:28s left 
+Progress: |████------| 36.8% Write: (0x14A00000/0x38000000), 696.32 KB/s 13m:25s left 
+Progress: |████------| 37.1% Write: (0x14C00000/0x38000000), 692.98 KB/s 13m:22s left 
+Progress: |████------| 37.3% Write: (0x14E00000/0x38000000), 708.22 KB/s 13m:20s left 
+Progress: |████------| 37.5% Write: (0x15000000/0x38000000), 706.98 KB/s 13m:17s left 
+Progress: |████------| 37.7% Write: (0x15200000/0x38000000), 693.48 KB/s 13m:14s left 
+Progress: |████------| 37.9% Write: (0x15400000/0x38000000), 705.78 KB/s 13m:11s left 
+Progress: |████------| 38.2% Write: (0x15600000/0x38000000), 697.4 KB/s 13m:09s left 
+Progress: |████------| 38.4% Write: (0x15800000/0x38000000), 696.78 KB/s 13m:06s left 
+Progress: |████------| 38.6% Write: (0x15A00000/0x38000000), 682.73 KB/s 13m:03s left 
+Progress: |████------| 38.8% Write: (0x15C00000/0x38000000), 669.51 KB/s 13m:01s left 
+Progress: |████------| 39.1% Write: (0x15E00000/0x38000000), 700.91 KB/s 12m:58s left 
+Progress: |████------| 39.3% Write: (0x16000000/0x38000000), 701.1 KB/s 12m:55s left 
+Progress: |████------| 39.5% Write: (0x16200000/0x38000000), 704.16 KB/s 12m:53s left 
+Progress: |████------| 39.7% Write: (0x16400000/0x38000000), 690.02 KB/s 12m:50s left 
+Progress: |████------| 40.0% Write: (0x16600000/0x38000000), 692.1 KB/s 12m:47s left 
+Progress: |████------| 40.2% Write: (0x16800000/0x38000000), 695.31 KB/s 12m:45s left 
+Progress: |████------| 40.4% Write: (0x16A00000/0x38000000), 693.45 KB/s 12m:42s left 
+Progress: |████------| 40.6% Write: (0x16C00000/0x38000000), 694.24 KB/s 12m:39s left 
+Progress: |████------| 40.8% Write: (0x16E00000/0x38000000), 672.51 KB/s 12m:37s left 
+Progress: |████------| 41.1% Write: (0x17000000/0x38000000), 687.08 KB/s 12m:34s left 
+Progress: |████------| 41.3% Write: (0x17200000/0x38000000), 705.04 KB/s 12m:31s left 
+Progress: |████------| 41.5% Write: (0x17400000/0x38000000), 695.38 KB/s 12m:28s left 
+Progress: |████------| 41.7% Write: (0x17600000/0x38000000), 691.22 KB/s 12m:26s left 
+Progress: |████------| 42.0% Write: (0x17800000/0x38000000), 696.22 KB/s 12m:23s left 
+Progress: |████------| 42.2% Write: (0x17A00000/0x38000000), 711.79 KB/s 12m:20s left 
+Progress: |████------| 42.4% Write: (0x17C00000/0x38000000), 687.55 KB/s 12m:17s left 
+Progress: |████------| 42.6% Write: (0x17E00000/0x38000000), 694.93 KB/s 12m:15s left 
+Progress: |████------| 42.9% Write: (0x18000000/0x38000000), 715.13 KB/s 12m:12s left 
+Progress: |████------| 43.1% Write: (0x18200000/0x38000000), 688.42 KB/s 12m:09s left 
+Progress: |████------| 43.3% Write: (0x18400000/0x38000000), 714.8 KB/s 12m:06s left 
+Progress: |████------| 43.5% Write: (0x18600000/0x38000000), 697.04 KB/s 12m:03s left 
+Progress: |████------| 43.8% Write: (0x18800000/0x38000000), 683.26 KB/s 12m:01s left 
+Progress: |████------| 44.0% Write: (0x18A00000/0x38000000), 707.97 KB/s 11m:58s left 
+Progress: |████------| 44.2% Write: (0x18C00000/0x38000000), 698.11 KB/s 11m:55s left 
+Progress: |████------| 44.4% Write: (0x18E00000/0x38000000), 689.7 KB/s 11m:52s left 
+Progress: |████------| 44.6% Write: (0x19000000/0x38000000), 689.83 KB/s 11m:50s left 
+Progress: |████------| 44.9% Write: (0x19200000/0x38000000), 678.71 KB/s 11m:47s left 
+Progress: |█████-----| 45.1% Write: (0x19400000/0x38000000), 679.62 KB/s 11m:44s left 
+Progress: |█████-----| 45.3% Write: (0x19600000/0x38000000), 665.91 KB/s 11m:42s left 
+Progress: |█████-----| 45.5% Write: (0x19800000/0x38000000), 666.99 KB/s 11m:39s left 
+Progress: |█████-----| 45.8% Write: (0x19A00000/0x38000000), 687.1 KB/s 11m:36s left 
+Progress: |█████-----| 46.0% Write: (0x19C00000/0x38000000), 676.61 KB/s 11m:34s left 
+Progress: |█████-----| 46.2% Write: (0x19E00000/0x38000000), 692.95 KB/s 11m:31s left 
+Progress: |█████-----| 46.4% Write: (0x1A000000/0x38000000), 671.74 KB/s 11m:28s left 
+Progress: |█████-----| 46.7% Write: (0x1A200000/0x38000000), 671.77 KB/s 11m:26s left 
+Progress: |█████-----| 46.9% Write: (0x1A400000/0x38000000), 671.33 KB/s 11m:23s left 
+Progress: |█████-----| 47.1% Write: (0x1A600000/0x38000000), 666.78 KB/s 11m:20s left 
+Progress: |█████-----| 47.3% Write: (0x1A800000/0x38000000), 686.86 KB/s 11m:18s left 
+Progress: |█████-----| 47.5% Write: (0x1AA00000/0x38000000), 676.15 KB/s 11m:15s left 
+Progress: |█████-----| 47.8% Write: (0x1AC00000/0x38000000), 671.01 KB/s 11m:12s left 
+Progress: |█████-----| 48.0% Write: (0x1AE00000/0x38000000), 693.3 KB/s 11m:09s left 
+Progress: |█████-----| 48.2% Write: (0x1B000000/0x38000000), 685.88 KB/s 11m:07s left 
+Progress: |█████-----| 48.4% Write: (0x1B200000/0x38000000), 689.4 KB/s 11m:04s left 
+Progress: |█████-----| 48.7% Write: (0x1B400000/0x38000000), 699.95 KB/s 11m:01s left 
+Progress: |█████-----| 48.9% Write: (0x1B600000/0x38000000), 691.31 KB/s 10m:58s left 
+Progress: |█████-----| 49.1% Write: (0x1B800000/0x38000000), 666.85 KB/s 10m:56s left 
+Progress: |█████-----| 49.3% Write: (0x1BA00000/0x38000000), 678.81 KB/s 10m:53s left 
+Progress: |█████-----| 49.6% Write: (0x1BC00000/0x38000000), 690.28 KB/s 10m:50s left 
+Progress: |█████-----| 49.8% Write: (0x1BE00000/0x38000000), 685.07 KB/s 10m:47s left 
+Progress: |█████-----| 50.0% Write: (0x1C000000/0x38000000), 685.77 KB/s 10m:45s left 
+Progress: |█████-----| 50.2% Write: (0x1C200000/0x38000000), 685.43 KB/s 10m:42s left 
+Progress: |█████-----| 50.4% Write: (0x1C400000/0x38000000), 694.5 KB/s 10m:39s left 
+Progress: |█████-----| 50.7% Write: (0x1C600000/0x38000000), 704.61 KB/s 10m:36s left 
+Progress: |█████-----| 50.9% Write: (0x1C800000/0x38000000), 692.12 KB/s 10m:33s left 
+Progress: |█████-----| 51.1% Write: (0x1CA00000/0x38000000), 691.67 KB/s 10m:30s left 
+Progress: |█████-----| 51.3% Write: (0x1CC00000/0x38000000), 709.69 KB/s 10m:28s left 
+Progress: |█████-----| 51.6% Write: (0x1CE00000/0x38000000), 680.63 KB/s 10m:25s left 
+Progress: |█████-----| 51.8% Write: (0x1D000000/0x38000000), 695.04 KB/s 10m:22s left 
+Progress: |█████-----| 52.0% Write: (0x1D200000/0x38000000), 670.53 KB/s 10m:19s left 
+Progress: |█████-----| 52.2% Write: (0x1D400000/0x38000000), 742.33 KB/s 10m:16s left 
+Progress: |█████-----| 52.5% Write: (0x1D600000/0x38000000), 749.88 KB/s 10m:13s left 
+Progress: |█████-----| 52.7% Write: (0x1D800000/0x38000000), 719.41 KB/s 10m:10s left 
+Progress: |█████-----| 52.9% Write: (0x1DA00000/0x38000000), 766.28 KB/s 10m:07s left 
+Progress: |█████-----| 53.1% Write: (0x1DC00000/0x38000000), 752.97 KB/s 10m:04s left 
+Progress: |█████-----| 53.3% Write: (0x1DE00000/0x38000000), 750.54 KB/s 10m:01s left 
+Progress: |█████-----| 53.6% Write: (0x1E000000/0x38000000), 730.04 KB/s 09m:58s left 
+Progress: |█████-----| 53.8% Write: (0x1E200000/0x38000000), 707.13 KB/s 09m:55s left 
+Progress: |█████-----| 54.0% Write: (0x1E400000/0x38000000), 692.12 KB/s 09m:53s left 
+Progress: |█████-----| 54.2% Write: (0x1E600000/0x38000000), 690.0 KB/s 09m:50s left 
+Progress: |█████-----| 54.5% Write: (0x1E800000/0x38000000), 706.47 KB/s 09m:47s left 
+Progress: |█████-----| 54.7% Write: (0x1EA00000/0x38000000), 691.03 KB/s 09m:44s left 
+Progress: |█████-----| 54.9% Write: (0x1EC00000/0x38000000), 697.61 KB/s 09m:41s left 
+Progress: |██████----| 55.1% Write: (0x1EE00000/0x38000000), 708.47 KB/s 09m:38s left 
+Progress: |██████----| 55.4% Write: (0x1F000000/0x38000000), 699.55 KB/s 09m:36s left 
+Progress: |██████----| 55.6% Write: (0x1F200000/0x38000000), 722.51 KB/s 09m:33s left 
+Progress: |██████----| 55.8% Write: (0x1F400000/0x38000000), 712.99 KB/s 09m:30s left 
+Progress: |██████----| 56.0% Write: (0x1F600000/0x38000000), 695.61 KB/s 09m:27s left 
+Progress: |██████----| 56.2% Write: (0x1F800000/0x38000000), 680.29 KB/s 09m:24s left 
+Progress: |██████----| 56.5% Write: (0x1FA00000/0x38000000), 722.11 KB/s 09m:21s left 
+Progress: |██████----| 56.7% Write: (0x1FC00000/0x38000000), 702.59 KB/s 09m:18s left 
+Progress: |██████----| 56.9% Write: (0x1FE00000/0x38000000), 675.27 KB/s 09m:16s left 
+Progress: |██████----| 57.1% Write: (0x20000000/0x38000000), 687.13 KB/s 09m:13s left 
+Progress: |██████----| 57.4% Write: (0x20200000/0x38000000), 704.61 KB/s 09m:10s left 
+Progress: |██████----| 57.6% Write: (0x20400000/0x38000000), 700.53 KB/s 09m:07s left 
+Progress: |██████----| 57.8% Write: (0x20600000/0x38000000), 680.6 KB/s 09m:04s left 
+Progress: |██████----| 58.0% Write: (0x20800000/0x38000000), 697.87 KB/s 09m:01s left 
+Progress: |██████----| 58.3% Write: (0x20A00000/0x38000000), 699.23 KB/s 08m:59s left 
+Progress: |██████----| 58.5% Write: (0x20C00000/0x38000000), 726.53 KB/s 08m:56s left 
+Progress: |██████----| 58.7% Write: (0x20E00000/0x38000000), 700.45 KB/s 08m:53s left 
+Progress: |██████----| 58.9% Write: (0x21000000/0x38000000), 696.51 KB/s 08m:50s left 
+Progress: |██████----| 59.2% Write: (0x21200000/0x38000000), 669.88 KB/s 08m:47s left 
+Progress: |██████----| 59.4% Write: (0x21400000/0x38000000), 704.04 KB/s 08m:44s left 
+Progress: |██████----| 59.6% Write: (0x21600000/0x38000000), 712.06 KB/s 08m:42s left 
+Progress: |██████----| 59.8% Write: (0x21800000/0x38000000), 724.28 KB/s 08m:39s left 
+Progress: |██████----| 60.0% Write: (0x21A00000/0x38000000), 696.88 KB/s 08m:36s left 
+Progress: |██████----| 60.3% Write: (0x21C00000/0x38000000), 695.93 KB/s 08m:33s left 
+Progress: |██████----| 60.5% Write: (0x21E00000/0x38000000), 690.51 KB/s 08m:30s left 
+Progress: |██████----| 60.7% Write: (0x22000000/0x38000000), 722.34 KB/s 08m:27s left 
+Progress: |██████----| 60.9% Write: (0x22200000/0x38000000), 714.59 KB/s 08m:24s left 
+Progress: |██████----| 61.2% Write: (0x22400000/0x38000000), 705.71 KB/s 08m:21s left 
+Progress: |██████----| 61.4% Write: (0x22600000/0x38000000), 699.14 KB/s 08m:19s left 
+Progress: |██████----| 61.6% Write: (0x22800000/0x38000000), 693.66 KB/s 08m:16s left 
+Progress: |██████----| 61.8% Write: (0x22A00000/0x38000000), 706.62 KB/s 08m:13s left 
+Progress: |██████----| 62.1% Write: (0x22C00000/0x38000000), 696.44 KB/s 08m:10s left 
+Progress: |██████----| 62.3% Write: (0x22E00000/0x38000000), 712.93 KB/s 08m:07s left 
+Progress: |██████----| 62.5% Write: (0x23000000/0x38000000), 699.0 KB/s 08m:04s left 
+Progress: |██████----| 62.7% Write: (0x23200000/0x38000000), 701.41 KB/s 08m:01s left 
+Progress: |██████----| 62.9% Write: (0x23400000/0x38000000), 724.29 KB/s 07m:58s left 
+Progress: |██████----| 63.2% Write: (0x23600000/0x38000000), 704.73 KB/s 07m:56s left 
+Progress: |██████----| 63.4% Write: (0x23800000/0x38000000), 687.12 KB/s 07m:53s left 
+Progress: |██████----| 63.6% Write: (0x23A00000/0x38000000), 695.17 KB/s 07m:50s left 
+Progress: |██████----| 63.8% Write: (0x23C00000/0x38000000), 694.55 KB/s 07m:47s left 
+Progress: |██████----| 64.1% Write: (0x23E00000/0x38000000), 710.35 KB/s 07m:44s left 
+Progress: |██████----| 64.3% Write: (0x24000000/0x38000000), 710.39 KB/s 07m:41s left 
+Progress: |██████----| 64.5% Write: (0x24200000/0x38000000), 709.58 KB/s 07m:38s left 
+Progress: |██████----| 64.7% Write: (0x24400000/0x38000000), 715.66 KB/s 07m:35s left 
+Progress: |██████----| 65.0% Write: (0x24600000/0x38000000), 705.0 KB/s 07m:33s left 
+Progress: |███████---| 65.2% Write: (0x24800000/0x38000000), 711.04 KB/s 07m:30s left 
+Progress: |███████---| 65.4% Write: (0x24A00000/0x38000000), 716.6 KB/s 07m:27s left 
+Progress: |███████---| 65.6% Write: (0x24C00000/0x38000000), 722.26 KB/s 07m:24s left 
+Progress: |███████---| 65.8% Write: (0x24E00000/0x38000000), 697.71 KB/s 07m:21s left 
+Progress: |███████---| 66.1% Write: (0x25000000/0x38000000), 717.42 KB/s 07m:18s left 
+Progress: |███████---| 66.3% Write: (0x25200000/0x38000000), 735.66 KB/s 07m:15s left 
+Progress: |███████---| 66.5% Write: (0x25400000/0x38000000), 710.58 KB/s 07m:12s left 
+Progress: |███████---| 66.7% Write: (0x25600000/0x38000000), 719.94 KB/s 07m:09s left 
+Progress: |███████---| 67.0% Write: (0x25800000/0x38000000), 695.66 KB/s 07m:07s left 
+Progress: |███████---| 67.2% Write: (0x25A00000/0x38000000), 714.18 KB/s 07m:04s left 
+Progress: |███████---| 67.4% Write: (0x25C00000/0x38000000), 707.32 KB/s 07m:01s left 
+Progress: |███████---| 67.6% Write: (0x25E00000/0x38000000), 704.2 KB/s 06m:58s left 
+Progress: |███████---| 67.9% Write: (0x26000000/0x38000000), 728.13 KB/s 06m:55s left 
+Progress: |███████---| 68.1% Write: (0x26200000/0x38000000), 727.37 KB/s 06m:52s left 
+Progress: |███████---| 68.3% Write: (0x26400000/0x38000000), 687.95 KB/s 06m:49s left 
+Progress: |███████---| 68.5% Write: (0x26600000/0x38000000), 693.22 KB/s 06m:46s left 
+Progress: |███████---| 68.8% Write: (0x26800000/0x38000000), 700.0 KB/s 06m:43s left 
+Progress: |███████---| 69.0% Write: (0x26A00000/0x38000000), 708.53 KB/s 06m:41s left 
+Progress: |███████---| 69.2% Write: (0x26C00000/0x38000000), 696.72 KB/s 06m:38s left 
+Progress: |███████---| 69.4% Write: (0x26E00000/0x38000000), 714.87 KB/s 06m:35s left 
+Progress: |███████---| 69.6% Write: (0x27000000/0x38000000), 692.48 KB/s 06m:32s left 
+Progress: |███████---| 69.9% Write: (0x27200000/0x38000000), 709.49 KB/s 06m:29s left 
+Progress: |███████---| 70.1% Write: (0x27400000/0x38000000), 692.54 KB/s 06m:26s left 
+Progress: |███████---| 70.3% Write: (0x27600000/0x38000000), 700.4 KB/s 06m:23s left 
+Progress: |███████---| 70.5% Write: (0x27800000/0x38000000), 685.33 KB/s 06m:21s left 
+Progress: |███████---| 70.8% Write: (0x27A00000/0x38000000), 678.21 KB/s 06m:18s left 
+Progress: |███████---| 71.0% Write: (0x27C00000/0x38000000), 679.51 KB/s 06m:15s left 
+Progress: |███████---| 71.2% Write: (0x27E00000/0x38000000), 684.13 KB/s 06m:12s left 
+Progress: |███████---| 71.4% Write: (0x28000000/0x38000000), 695.87 KB/s 06m:09s left 
+Progress: |███████---| 71.7% Write: (0x28200000/0x38000000), 689.43 KB/s 06m:06s left 
+Progress: |███████---| 71.9% Write: (0x28400000/0x38000000), 687.31 KB/s 06m:03s left 
+Progress: |███████---| 72.1% Write: (0x28600000/0x38000000), 680.4 KB/s 06m:01s left 
+Progress: |███████---| 72.3% Write: (0x28800000/0x38000000), 697.02 KB/s 05m:58s left 
+Progress: |███████---| 72.5% Write: (0x28A00000/0x38000000), 695.47 KB/s 05m:55s left 
+Progress: |███████---| 72.8% Write: (0x28C00000/0x38000000), 694.46 KB/s 05m:52s left 
+Progress: |███████---| 73.0% Write: (0x28E00000/0x38000000), 686.78 KB/s 05m:49s left 
+Progress: |███████---| 73.2% Write: (0x29000000/0x38000000), 680.3 KB/s 05m:46s left 
+Progress: |███████---| 73.4% Write: (0x29200000/0x38000000), 693.19 KB/s 05m:43s left 
+Progress: |███████---| 73.7% Write: (0x29400000/0x38000000), 673.78 KB/s 05m:41s left 
+Progress: |███████---| 73.9% Write: (0x29600000/0x38000000), 673.75 KB/s 05m:38s left 
+Progress: |███████---| 74.1% Write: (0x29800000/0x38000000), 648.99 KB/s 05m:35s left 
+Progress: |███████---| 74.3% Write: (0x29A00000/0x38000000), 692.86 KB/s 05m:32s left 
+Progress: |███████---| 74.6% Write: (0x29C00000/0x38000000), 690.28 KB/s 05m:29s left 
+Progress: |███████---| 74.8% Write: (0x29E00000/0x38000000), 724.66 KB/s 05m:26s left 
+Progress: |████████--| 75.0% Write: (0x2A000000/0x38000000), 686.75 KB/s 05m:23s left 
+Progress: |████████--| 75.2% Write: (0x2A200000/0x38000000), 683.63 KB/s 05m:21s left 
+Progress: |████████--| 75.4% Write: (0x2A400000/0x38000000), 700.66 KB/s 05m:18s left 
+Progress: |████████--| 75.7% Write: (0x2A600000/0x38000000), 740.71 KB/s 05m:15s left 
+Progress: |████████--| 75.9% Write: (0x2A800000/0x38000000), 711.97 KB/s 05m:12s left 
+Progress: |████████--| 76.1% Write: (0x2AA00000/0x38000000), 643.37 KB/s 05m:09s left 
+Progress: |████████--| 76.3% Write: (0x2AC00000/0x38000000), 707.56 KB/s 05m:06s left 
+Progress: |████████--| 76.6% Write: (0x2AE00000/0x38000000), 708.27 KB/s 05m:03s left 
+Progress: |████████--| 76.8% Write: (0x2B000000/0x38000000), 687.49 KB/s 05m:00s left 
+Progress: |████████--| 77.0% Write: (0x2B200000/0x38000000), 710.39 KB/s 04m:58s left 
+Progress: |████████--| 77.2% Write: (0x2B400000/0x38000000), 721.46 KB/s 04m:55s left 
+Progress: |████████--| 77.5% Write: (0x2B600000/0x38000000), 656.4 KB/s 04m:52s left 
+Progress: |████████--| 77.7% Write: (0x2B800000/0x38000000), 679.16 KB/s 04m:49s left 
+Progress: |████████--| 77.9% Write: (0x2BA00000/0x38000000), 701.78 KB/s 04m:46s left 
+Progress: |████████--| 78.1% Write: (0x2BC00000/0x38000000), 698.58 KB/s 04m:43s left 
+Progress: |████████--| 78.3% Write: (0x2BE00000/0x38000000), 684.72 KB/s 04m:40s left 
+Progress: |████████--| 78.6% Write: (0x2C000000/0x38000000), 674.7 KB/s 04m:37s left 
+Progress: |████████--| 78.8% Write: (0x2C200000/0x38000000), 701.14 KB/s 04m:35s left 
+Progress: |████████--| 79.0% Write: (0x2C400000/0x38000000), 664.47 KB/s 04m:32s left 
+Progress: |████████--| 79.2% Write: (0x2C600000/0x38000000), 661.73 KB/s 04m:29s left 
+Progress: |████████--| 79.5% Write: (0x2C800000/0x38000000), 654.66 KB/s 04m:26s left 
+Progress: |████████--| 79.7% Write: (0x2CA00000/0x38000000), 671.59 KB/s 04m:23s left 
+Progress: |████████--| 79.9% Write: (0x2CC00000/0x38000000), 685.24 KB/s 04m:20s left 
+Progress: |████████--| 80.1% Write: (0x2CE00000/0x38000000), 696.14 KB/s 04m:17s left 
+Progress: |████████--| 80.4% Write: (0x2D000000/0x38000000), 695.37 KB/s 04m:15s left 
+Progress: |████████--| 80.6% Write: (0x2D200000/0x38000000), 672.26 KB/s 04m:12s left 
+Progress: |████████--| 80.8% Write: (0x2D400000/0x38000000), 682.87 KB/s 04m:09s left 
+Progress: |████████--| 81.0% Write: (0x2D600000/0x38000000), 664.76 KB/s 04m:06s left 
+Progress: |████████--| 81.2% Write: (0x2D800000/0x38000000), 662.55 KB/s 04m:03s left 
+Progress: |████████--| 81.5% Write: (0x2DA00000/0x38000000), 664.72 KB/s 04m:00s left 
+Progress: |████████--| 81.7% Write: (0x2DC00000/0x38000000), 689.12 KB/s 03m:57s left 
+Progress: |████████--| 81.9% Write: (0x2DE00000/0x38000000), 713.96 KB/s 03m:54s left 
+Progress: |████████--| 82.1% Write: (0x2E000000/0x38000000), 707.8 KB/s 03m:52s left 
+Progress: |████████--| 82.4% Write: (0x2E200000/0x38000000), 724.84 KB/s 03m:49s left 
+Progress: |████████--| 82.6% Write: (0x2E400000/0x38000000), 724.1 KB/s 03m:46s left 
+Progress: |████████--| 82.8% Write: (0x2E600000/0x38000000), 726.19 KB/s 03m:43s left 
+Progress: |████████--| 83.0% Write: (0x2E800000/0x38000000), 723.59 KB/s 03m:40s left 
+Progress: |████████--| 83.3% Write: (0x2EA00000/0x38000000), 735.4 KB/s 03m:37s left 
+Progress: |████████--| 83.5% Write: (0x2EC00000/0x38000000), 707.69 KB/s 03m:34s left 
+Progress: |████████--| 83.7% Write: (0x2EE00000/0x38000000), 674.03 KB/s 03m:31s left 
+Progress: |████████--| 83.9% Write: (0x2F000000/0x38000000), 692.29 KB/s 03m:28s left 
+Progress: |████████--| 84.2% Write: (0x2F200000/0x38000000), 666.76 KB/s 03m:25s left 
+Progress: |████████--| 84.4% Write: (0x2F400000/0x38000000), 687.89 KB/s 03m:23s left 
+Progress: |████████--| 84.6% Write: (0x2F600000/0x38000000), 684.17 KB/s 03m:20s left 
+Progress: |████████--| 84.8% Write: (0x2F800000/0x38000000), 703.15 KB/s 03m:17s left 
+Progress: |█████████-| 85.0% Write: (0x2FA00000/0x38000000), 702.86 KB/s 03m:14s left 
+Progress: |█████████-| 85.3% Write: (0x2FC00000/0x38000000), 668.24 KB/s 03m:11s left 
+Progress: |█████████-| 85.5% Write: (0x2FE00000/0x38000000), 654.15 KB/s 03m:08s left 
+Progress: |█████████-| 85.7% Write: (0x30000000/0x38000000), 652.86 KB/s 03m:05s left 
+Progress: |█████████-| 85.9% Write: (0x30200000/0x38000000), 651.88 KB/s 03m:02s left 
+Progress: |█████████-| 86.2% Write: (0x30400000/0x38000000), 669.93 KB/s 02m:59s left 
+Progress: |█████████-| 86.4% Write: (0x30600000/0x38000000), 642.27 KB/s 02m:57s left 
+Progress: |█████████-| 86.6% Write: (0x30800000/0x38000000), 690.77 KB/s 02m:54s left 
+Progress: |█████████-| 86.8% Write: (0x30A00000/0x38000000), 688.5 KB/s 02m:51s left 
+Progress: |█████████-| 87.1% Write: (0x30C00000/0x38000000), 682.17 KB/s 02m:48s left 
+Progress: |█████████-| 87.3% Write: (0x30E00000/0x38000000), 673.08 KB/s 02m:45s left 
+Progress: |█████████-| 87.5% Write: (0x31000000/0x38000000), 664.55 KB/s 02m:42s left 
+Progress: |█████████-| 87.7% Write: (0x31200000/0x38000000), 654.01 KB/s 02m:39s left 
+Progress: |█████████-| 87.9% Write: (0x31400000/0x38000000), 671.85 KB/s 02m:36s left 
+Progress: |█████████-| 88.2% Write: (0x31600000/0x38000000), 679.04 KB/s 02m:34s left 
+Progress: |█████████-| 88.4% Write: (0x31800000/0x38000000), 688.56 KB/s 02m:31s left 
+Progress: |█████████-| 88.6% Write: (0x31A00000/0x38000000), 678.55 KB/s 02m:28s left 
+Progress: |█████████-| 88.8% Write: (0x31C00000/0x38000000), 724.5 KB/s 02m:25s left 
+Progress: |█████████-| 89.1% Write: (0x31E00000/0x38000000), 663.98 KB/s 02m:22s left 
+Progress: |█████████-| 89.3% Write: (0x32000000/0x38000000), 696.43 KB/s 02m:19s left 
+Progress: |█████████-| 89.5% Write: (0x32200000/0x38000000), 683.19 KB/s 02m:16s left 
+Progress: |█████████-| 89.7% Write: (0x32400000/0x38000000), 673.26 KB/s 02m:13s left 
+Progress: |█████████-| 90.0% Write: (0x32600000/0x38000000), 648.68 KB/s 02m:10s left 
+Progress: |█████████-| 90.2% Write: (0x32800000/0x38000000), 674.93 KB/s 02m:07s left 
+Progress: |█████████-| 90.4% Write: (0x32A00000/0x38000000), 665.94 KB/s 02m:05s left 
+Progress: |█████████-| 90.6% Write: (0x32C00000/0x38000000), 680.82 KB/s 02m:02s left 
+Progress: |█████████-| 90.8% Write: (0x32E00000/0x38000000), 672.59 KB/s 01m:59s left 
+Progress: |█████████-| 91.1% Write: (0x33000000/0x38000000), 677.83 KB/s 01m:56s left 
+Progress: |█████████-| 91.3% Write: (0x33200000/0x38000000), 685.36 KB/s 01m:53s left 
+Progress: |█████████-| 91.5% Write: (0x33400000/0x38000000), 658.04 KB/s 01m:50s left 
+Progress: |█████████-| 91.7% Write: (0x33600000/0x38000000), 686.99 KB/s 01m:47s left 
+Progress: |█████████-| 92.0% Write: (0x33800000/0x38000000), 675.72 KB/s 01m:44s left 
+Progress: |█████████-| 92.2% Write: (0x33A00000/0x38000000), 653.38 KB/s 01m:41s left 
+Progress: |█████████-| 92.4% Write: (0x33C00000/0x38000000), 655.32 KB/s 01m:39s left 
+Progress: |█████████-| 92.6% Write: (0x33E00000/0x38000000), 650.09 KB/s 01m:36s left 
+Progress: |█████████-| 92.9% Write: (0x34000000/0x38000000), 653.5 KB/s 01m:33s left 
+Progress: |█████████-| 93.1% Write: (0x34200000/0x38000000), 661.61 KB/s 01m:30s left 
+Progress: |█████████-| 93.3% Write: (0x34400000/0x38000000), 634.31 KB/s 01m:27s left 
+Progress: |█████████-| 93.5% Write: (0x34600000/0x38000000), 649.83 KB/s 01m:24s left 
+Progress: |█████████-| 93.8% Write: (0x34800000/0x38000000), 672.8 KB/s 01m:21s left 
+Progress: |█████████-| 94.0% Write: (0x34A00000/0x38000000), 645.15 KB/s 01m:18s left 
+Progress: |█████████-| 94.2% Write: (0x34C00000/0x38000000), 661.78 KB/s 01m:15s left 
+Progress: |█████████-| 94.4% Write: (0x34E00000/0x38000000), 665.82 KB/s 01m:12s left 
+Progress: |█████████-| 94.6% Write: (0x35000000/0x38000000), 704.97 KB/s 01m:10s left 
+Progress: |█████████-| 94.9% Write: (0x35200000/0x38000000), 681.91 KB/s 01m:07s left 
+Progress: |██████████| 95.1% Write: (0x35400000/0x38000000), 655.8 KB/s 01m:04s left 
+Progress: |██████████| 95.3% Write: (0x35600000/0x38000000), 672.35 KB/s 01m:01s left 
+Progress: |██████████| 95.5% Write: (0x35800000/0x38000000), 662.95 KB/s 58s left 
+Progress: |██████████| 95.8% Write: (0x35A00000/0x38000000), 680.22 KB/s 55s left 
+Progress: |██████████| 96.0% Write: (0x35C00000/0x38000000), 687.77 KB/s 52s left 
+Progress: |██████████| 96.2% Write: (0x35E00000/0x38000000), 686.3 KB/s 49s left 
+Progress: |██████████| 96.4% Write: (0x36000000/0x38000000), 644.95 KB/s 46s left 
+Progress: |██████████| 96.7% Write: (0x36200000/0x38000000), 676.47 KB/s 43s left 
+Progress: |██████████| 96.9% Write: (0x36400000/0x38000000), 665.65 KB/s 40s left 
+Progress: |██████████| 97.1% Write: (0x36600000/0x38000000), 666.36 KB/s 37s left 
+Progress: |██████████| 97.3% Write: (0x36800000/0x38000000), 655.65 KB/s 35s left 
+Progress: |██████████| 97.5% Write: (0x36A00000/0x38000000), 635.39 KB/s 32s left 
+Progress: |██████████| 97.8% Write: (0x36C00000/0x38000000), 656.1 KB/s 29s left 
+Progress: |██████████| 98.0% Write: (0x36E00000/0x38000000), 638.39 KB/s 26s left 
+Progress: |██████████| 98.2% Write: (0x37000000/0x38000000), 632.7 KB/s 23s left 
+Progress: |██████████| 98.4% Write: (0x37200000/0x38000000), 648.4 KB/s 20s left 
+Progress: |██████████| 98.7% Write: (0x37400000/0x38000000), 684.19 KB/s 17s left 
+Progress: |██████████| 98.9% Write: (0x37600000/0x38000000), 681.19 KB/s 14s left 
+Progress: |██████████| 99.1% Write: (0x37800000/0x38000000), 710.12 KB/s 11s left 
+Progress: |██████████| 99.3% Write: (0x37A00000/0x38000000), 804.18 KB/s 08s left 
+Progress: |██████████| 99.6% Write: (0x37C00000/0x38000000), 650.39 KB/s 05s left 
+Progress: |██████████| 99.8% Write: (0x37E00000/0x38000000), 659.65 KB/s 02s left 
+Progress: |██████████| 100.0% Write: (0x38000000/0x38000000), 669.32 KB/s  
+[03:40:47]   OK
+[03:40:48] write system_b @0x45000000 len 0x38000000 <- system_b.bin
+
+Done |----------| 0.2% Write: (0x200000/0x38000000),0.00 MB/s
+Progress: |----------| 0.4% Write: (0x400000/0x38000000), 1.33 MB/s 11m:07s left 
+Progress: |----------| 0.7% Write: (0x600000/0x38000000), 691.77 KB/s 14m:42s left 
+Progress: |----------| 0.9% Write: (0x800000/0x38000000), 693.1 KB/s 16m:28s left 
+Progress: |----------| 1.1% Write: (0xA00000/0x38000000), 700.2 KB/s 17m:28s left 
+Progress: |----------| 1.3% Write: (0xC00000/0x38000000), 670.17 KB/s 18m:16s left 
+Progress: |----------| 1.6% Write: (0xE00000/0x38000000), 692.58 KB/s 18m:44s left 
+Progress: |----------| 1.8% Write: (0x1000000/0x38000000), 685.04 KB/s 19m:05s left 
+Progress: |----------| 2.0% Write: (0x1200000/0x38000000), 693.97 KB/s 19m:20s left 
+Progress: |----------| 2.2% Write: (0x1400000/0x38000000), 698.41 KB/s 19m:30s left 
+Progress: |----------| 2.5% Write: (0x1600000/0x38000000), 696.79 KB/s 19m:38s left 
+Progress: |----------| 2.7% Write: (0x1800000/0x38000000), 658.5 KB/s 19m:50s left 
+Progress: |----------| 2.9% Write: (0x1A00000/0x38000000), 644.1 KB/s 20m:02s left 
+Progress: |----------| 3.1% Write: (0x1C00000/0x38000000), 660.75 KB/s 20m:10s left 
+Progress: |----------| 3.3% Write: (0x1E00000/0x38000000), 668.52 KB/s 20m:15s left 
+Progress: |----------| 3.6% Write: (0x2000000/0x38000000), 696.29 KB/s 20m:16s left 
+Progress: |----------| 3.8% Write: (0x2200000/0x38000000), 675.74 KB/s 20m:19s left 
+Progress: |----------| 4.0% Write: (0x2400000/0x38000000), 669.1 KB/s 20m:21s left 
+Progress: |----------| 4.2% Write: (0x2600000/0x38000000), 680.29 KB/s 20m:22s left 
+Progress: |----------| 4.5% Write: (0x2800000/0x38000000), 670.37 KB/s 20m:24s left 
+Progress: |----------| 4.7% Write: (0x2A00000/0x38000000), 662.13 KB/s 20m:26s left 
+Progress: |----------| 4.9% Write: (0x2C00000/0x38000000), 681.92 KB/s 20m:25s left 
+Progress: |█---------| 5.1% Write: (0x2E00000/0x38000000), 691.84 KB/s 20m:24s left 
+Progress: |█---------| 5.4% Write: (0x3000000/0x38000000), 701.59 KB/s 20m:22s left 
+Progress: |█---------| 5.6% Write: (0x3200000/0x38000000), 716.92 KB/s 20m:18s left 
+Progress: |█---------| 5.8% Write: (0x3400000/0x38000000), 703.08 KB/s 20m:16s left 
+Progress: |█---------| 6.0% Write: (0x3600000/0x38000000), 689.6 KB/s 20m:15s left 
+Progress: |█---------| 6.2% Write: (0x3800000/0x38000000), 687.23 KB/s 20m:13s left 
+Progress: |█---------| 6.5% Write: (0x3A00000/0x38000000), 691.29 KB/s 20m:11s left 
+Progress: |█---------| 6.7% Write: (0x3C00000/0x38000000), 695.44 KB/s 20m:09s left 
+Progress: |█---------| 6.9% Write: (0x3E00000/0x38000000), 706.84 KB/s 20m:06s left 
+Progress: |█---------| 7.1% Write: (0x4000000/0x38000000), 694.35 KB/s 20m:04s left 
+Progress: |█---------| 7.4% Write: (0x4200000/0x38000000), 690.74 KB/s 20m:02s left 
+Progress: |█---------| 7.6% Write: (0x4400000/0x38000000), 674.45 KB/s 20m:01s left 
+Progress: |█---------| 7.8% Write: (0x4600000/0x38000000), 689.91 KB/s 19m:59s left 
+Progress: |█---------| 8.0% Write: (0x4800000/0x38000000), 694.27 KB/s 19m:56s left 
+Progress: |█---------| 8.3% Write: (0x4A00000/0x38000000), 686.86 KB/s 19m:54s left 
+Progress: |█---------| 8.5% Write: (0x4C00000/0x38000000), 696.54 KB/s 19m:52s left 
+Progress: |█---------| 8.7% Write: (0x4E00000/0x38000000), 668.65 KB/s 19m:50s left 
+Progress: |█---------| 8.9% Write: (0x5000000/0x38000000), 688.51 KB/s 19m:48s left 
+Progress: |█---------| 9.2% Write: (0x5200000/0x38000000), 679.99 KB/s 19m:46s left 
+Progress: |█---------| 9.4% Write: (0x5400000/0x38000000), 677.46 KB/s 19m:44s left 
+Progress: |█---------| 9.6% Write: (0x5600000/0x38000000), 680.05 KB/s 19m:42s left 
+Progress: |█---------| 9.8% Write: (0x5800000/0x38000000), 696.7 KB/s 19m:40s left 
+Progress: |█---------| 10.0% Write: (0x5A00000/0x38000000), 678.08 KB/s 19m:38s left 
+Progress: |█---------| 10.3% Write: (0x5C00000/0x38000000), 671.22 KB/s 19m:36s left 
+Progress: |█---------| 10.5% Write: (0x5E00000/0x38000000), 679.8 KB/s 19m:34s left 
+Progress: |█---------| 10.7% Write: (0x6000000/0x38000000), 656.74 KB/s 19m:32s left 
+Progress: |█---------| 10.9% Write: (0x6200000/0x38000000), 686.94 KB/s 19m:30s left 
+Progress: |█---------| 11.2% Write: (0x6400000/0x38000000), 666.47 KB/s 19m:28s left 
+Progress: |█---------| 11.4% Write: (0x6600000/0x38000000), 673.57 KB/s 19m:26s left 
+Progress: |█---------| 11.6% Write: (0x6800000/0x38000000), 678.9 KB/s 19m:23s left 
+Progress: |█---------| 11.8% Write: (0x6A00000/0x38000000), 662.59 KB/s 19m:22s left 
+Progress: |█---------| 12.1% Write: (0x6C00000/0x38000000), 710.77 KB/s 19m:18s left 
+Progress: |█---------| 12.3% Write: (0x6E00000/0x38000000), 668.88 KB/s 19m:16s left 
+Progress: |█---------| 12.5% Write: (0x7000000/0x38000000), 691.19 KB/s 19m:13s left 
+Progress: |█---------| 12.7% Write: (0x7200000/0x38000000), 694.31 KB/s 19m:10s left 
+Progress: |█---------| 12.9% Write: (0x7400000/0x38000000), 694.57 KB/s 19m:08s left 
+Progress: |█---------| 13.2% Write: (0x7600000/0x38000000), 650.51 KB/s 19m:06s left 
+Progress: |█---------| 13.4% Write: (0x7800000/0x38000000), 671.72 KB/s 19m:04s left 
+Progress: |█---------| 13.6% Write: (0x7A00000/0x38000000), 658.85 KB/s 19m:02s left 
+Progress: |█---------| 13.8% Write: (0x7C00000/0x38000000), 679.62 KB/s 18m:59s left 
+Progress: |█---------| 14.1% Write: (0x7E00000/0x38000000), 669.25 KB/s 18m:57s left 
+Progress: |█---------| 14.3% Write: (0x8000000/0x38000000), 669.88 KB/s 18m:55s left 
+Progress: |█---------| 14.5% Write: (0x8200000/0x38000000), 659.31 KB/s 18m:52s left 
+Progress: |█---------| 14.7% Write: (0x8400000/0x38000000), 677.04 KB/s 18m:50s left 
+Progress: |█---------| 15.0% Write: (0x8600000/0x38000000), 656.89 KB/s 18m:48s left 
+Progress: |██--------| 15.2% Write: (0x8800000/0x38000000), 676.05 KB/s 18m:45s left 
+Progress: |██--------| 15.4% Write: (0x8A00000/0x38000000), 668.69 KB/s 18m:43s left 
+Progress: |██--------| 15.6% Write: (0x8C00000/0x38000000), 664.56 KB/s 18m:40s left 
+Progress: |██--------| 15.8% Write: (0x8E00000/0x38000000), 671.45 KB/s 18m:38s left 
+Progress: |██--------| 16.1% Write: (0x9000000/0x38000000), 667.78 KB/s 18m:36s left 
+Progress: |██--------| 16.3% Write: (0x9200000/0x38000000), 666.94 KB/s 18m:33s left 
+Progress: |██--------| 16.5% Write: (0x9400000/0x38000000), 686.14 KB/s 18m:30s left 
+Progress: |██--------| 16.7% Write: (0x9600000/0x38000000), 668.64 KB/s 18m:28s left 
+Progress: |██--------| 17.0% Write: (0x9800000/0x38000000), 680.95 KB/s 18m:25s left 
+Progress: |██--------| 17.2% Write: (0x9A00000/0x38000000), 676.53 KB/s 18m:22s left 
+Progress: |██--------| 17.4% Write: (0x9C00000/0x38000000), 694.11 KB/s 18m:19s left 
+Progress: |██--------| 17.6% Write: (0x9E00000/0x38000000), 680.21 KB/s 18m:16s left 
+Progress: |██--------| 17.9% Write: (0xA000000/0x38000000), 679.42 KB/s 18m:14s left 
+Progress: |██--------| 18.1% Write: (0xA200000/0x38000000), 698.97 KB/s 18m:10s left 
+Progress: |██--------| 18.3% Write: (0xA400000/0x38000000), 683.94 KB/s 18m:08s left 
+Progress: |██--------| 18.5% Write: (0xA600000/0x38000000), 666.72 KB/s 18m:05s left 
+Progress: |██--------| 18.8% Write: (0xA800000/0x38000000), 692.66 KB/s 18m:02s left 
+Progress: |██--------| 19.0% Write: (0xAA00000/0x38000000), 683.32 KB/s 17m:59s left 
+Progress: |██--------| 19.2% Write: (0xAC00000/0x38000000), 711.6 KB/s 17m:56s left 
+Progress: |██--------| 19.4% Write: (0xAE00000/0x38000000), 678.85 KB/s 17m:53s left 
+Progress: |██--------| 19.6% Write: (0xB000000/0x38000000), 671.08 KB/s 17m:50s left 
+Progress: |██--------| 19.9% Write: (0xB200000/0x38000000), 720.98 KB/s 17m:47s left 
+Progress: |██--------| 20.1% Write: (0xB400000/0x38000000), 712.49 KB/s 17m:43s left 
+Progress: |██--------| 20.3% Write: (0xB600000/0x38000000), 704.98 KB/s 17m:40s left 
+Progress: |██--------| 20.5% Write: (0xB800000/0x38000000), 705.07 KB/s 17m:37s left 
+Progress: |██--------| 20.8% Write: (0xBA00000/0x38000000), 700.29 KB/s 17m:34s left 
+Progress: |██--------| 21.0% Write: (0xBC00000/0x38000000), 702.63 KB/s 17m:31s left 
+Progress: |██--------| 21.2% Write: (0xBE00000/0x38000000), 686.11 KB/s 17m:28s left 
+Progress: |██--------| 21.4% Write: (0xC000000/0x38000000), 699.54 KB/s 17m:25s left 
+Progress: |██--------| 21.7% Write: (0xC200000/0x38000000), 718.73 KB/s 17m:21s left 
+Progress: |██--------| 21.9% Write: (0xC400000/0x38000000), 687.02 KB/s 17m:18s left 
+Progress: |██--------| 22.1% Write: (0xC600000/0x38000000), 685.43 KB/s 17m:15s left 
+Progress: |██--------| 22.3% Write: (0xC800000/0x38000000), 700.11 KB/s 17m:12s left 
+Progress: |██--------| 22.5% Write: (0xCA00000/0x38000000), 709.16 KB/s 17m:09s left 
+Progress: |██--------| 22.8% Write: (0xCC00000/0x38000000), 714.62 KB/s 17m:06s left 
+Progress: |██--------| 23.0% Write: (0xCE00000/0x38000000), 655.81 KB/s 17m:03s left 
+Progress: |██--------| 23.2% Write: (0xD000000/0x38000000), 685.34 KB/s 17m:00s left 
+Progress: |██--------| 23.4% Write: (0xD200000/0x38000000), 702.05 KB/s 16m:57s left 
+Progress: |██--------| 23.7% Write: (0xD400000/0x38000000), 710.79 KB/s 16m:54s left 
+Progress: |██--------| 23.9% Write: (0xD600000/0x38000000), 689.54 KB/s 16m:51s left 
+Progress: |██--------| 24.1% Write: (0xD800000/0x38000000), 678.33 KB/s 16m:48s left 
+Progress: |██--------| 24.3% Write: (0xDA00000/0x38000000), 661.21 KB/s 16m:46s left 
+Progress: |██--------| 24.6% Write: (0xDC00000/0x38000000), 665.07 KB/s 16m:43s left 
+Progress: |██--------| 24.8% Write: (0xDE00000/0x38000000), 651.61 KB/s 16m:41s left 
+Progress: |██--------| 25.0% Write: (0xE000000/0x38000000), 672.8 KB/s 16m:38s left 
+Progress: |███-------| 25.2% Write: (0xE200000/0x38000000), 644.47 KB/s 16m:35s left 
+Progress: |███-------| 25.4% Write: (0xE400000/0x38000000), 691.41 KB/s 16m:32s left 
+Progress: |███-------| 25.7% Write: (0xE600000/0x38000000), 646.25 KB/s 16m:30s left 
+Progress: |███-------| 25.9% Write: (0xE800000/0x38000000), 671.28 KB/s 16m:27s left 
+Progress: |███-------| 26.1% Write: (0xEA00000/0x38000000), 656.31 KB/s 16m:25s left 
+Progress: |███-------| 26.3% Write: (0xEC00000/0x38000000), 673.52 KB/s 16m:22s left 
+Progress: |███-------| 26.6% Write: (0xEE00000/0x38000000), 668.59 KB/s 16m:19s left 
+Progress: |███-------| 26.8% Write: (0xF000000/0x38000000), 665.15 KB/s 16m:16s left 
+Progress: |███-------| 27.0% Write: (0xF200000/0x38000000), 658.61 KB/s 16m:14s left 
+Progress: |███-------| 27.2% Write: (0xF400000/0x38000000), 683.96 KB/s 16m:11s left 
+Progress: |███-------| 27.5% Write: (0xF600000/0x38000000), 673.91 KB/s 16m:08s left 
+Progress: |███-------| 27.7% Write: (0xF800000/0x38000000), 667.64 KB/s 16m:05s left 
+Progress: |███-------| 27.9% Write: (0xFA00000/0x38000000), 677.03 KB/s 16m:02s left 
+Progress: |███-------| 28.1% Write: (0xFC00000/0x38000000), 669.58 KB/s 16m:00s left 
+Progress: |███-------| 28.3% Write: (0xFE00000/0x38000000), 651.52 KB/s 15m:57s left 
+Progress: |███-------| 28.6% Write: (0x10000000/0x38000000), 702.36 KB/s 15m:54s left 
+Progress: |███-------| 28.8% Write: (0x10200000/0x38000000), 657.03 KB/s 15m:51s left 
+Progress: |███-------| 29.0% Write: (0x10400000/0x38000000), 665.98 KB/s 15m:49s left 
+Progress: |███-------| 29.2% Write: (0x10600000/0x38000000), 655.89 KB/s 15m:46s left 
+Progress: |███-------| 29.5% Write: (0x10800000/0x38000000), 680.64 KB/s 15m:43s left 
+Progress: |███-------| 29.7% Write: (0x10A00000/0x38000000), 660.68 KB/s 15m:40s left 
+Progress: |███-------| 29.9% Write: (0x10C00000/0x38000000), 661.53 KB/s 15m:38s left 
+Progress: |███-------| 30.1% Write: (0x10E00000/0x38000000), 625.63 KB/s 15m:35s left 
+Progress: |███-------| 30.4% Write: (0x11000000/0x38000000), 665.97 KB/s 15m:32s left 
+Progress: |███-------| 30.6% Write: (0x11200000/0x38000000), 702.45 KB/s 15m:29s left 
+Progress: |███-------| 30.8% Write: (0x11400000/0x38000000), 686.6 KB/s 15m:26s left 
+Progress: |███-------| 31.0% Write: (0x11600000/0x38000000), 645.74 KB/s 15m:24s left 
+Progress: |███-------| 31.2% Write: (0x11800000/0x38000000), 670.73 KB/s 15m:21s left 
+Progress: |███-------| 31.5% Write: (0x11A00000/0x38000000), 664.32 KB/s 15m:18s left 
+Progress: |███-------| 31.7% Write: (0x11C00000/0x38000000), 655.41 KB/s 15m:15s left 
+Progress: |███-------| 31.9% Write: (0x11E00000/0x38000000), 668.49 KB/s 15m:12s left 
+Progress: |███-------| 32.1% Write: (0x12000000/0x38000000), 680.83 KB/s 15m:10s left 
+Progress: |███-------| 32.4% Write: (0x12200000/0x38000000), 675.43 KB/s 15m:07s left 
+Progress: |███-------| 32.6% Write: (0x12400000/0x38000000), 673.59 KB/s 15m:04s left 
+Progress: |███-------| 32.8% Write: (0x12600000/0x38000000), 654.0 KB/s 15m:01s left 
+Progress: |███-------| 33.0% Write: (0x12800000/0x38000000), 682.56 KB/s 14m:58s left 
+Progress: |███-------| 33.3% Write: (0x12A00000/0x38000000), 662.02 KB/s 14m:55s left 
+Progress: |███-------| 33.5% Write: (0x12C00000/0x38000000), 647.02 KB/s 14m:53s left 
+Progress: |███-------| 33.7% Write: (0x12E00000/0x38000000), 652.73 KB/s 14m:50s left 
+Progress: |███-------| 33.9% Write: (0x13000000/0x38000000), 653.97 KB/s 14m:47s left 
+Progress: |███-------| 34.2% Write: (0x13200000/0x38000000), 675.65 KB/s 14m:44s left 
+Progress: |███-------| 34.4% Write: (0x13400000/0x38000000), 644.06 KB/s 14m:42s left 
+Progress: |███-------| 34.6% Write: (0x13600000/0x38000000), 674.58 KB/s 14m:39s left 
+Progress: |███-------| 34.8% Write: (0x13800000/0x38000000), 666.18 KB/s 14m:36s left 
+Progress: |████------| 35.0% Write: (0x13A00000/0x38000000), 667.09 KB/s 14m:33s left 
+Progress: |████------| 35.3% Write: (0x13C00000/0x38000000), 681.73 KB/s 14m:30s left 
+Progress: |████------| 35.5% Write: (0x13E00000/0x38000000), 671.94 KB/s 14m:27s left 
+Progress: |████------| 35.7% Write: (0x14000000/0x38000000), 661.61 KB/s 14m:24s left 
+Progress: |████------| 35.9% Write: (0x14200000/0x38000000), 636.86 KB/s 14m:21s left 
+Progress: |████------| 36.2% Write: (0x14400000/0x38000000), 630.73 KB/s 14m:19s left 
+Progress: |████------| 36.4% Write: (0x14600000/0x38000000), 687.17 KB/s 14m:16s left 
+Progress: |████------| 36.6% Write: (0x14800000/0x38000000), 647.15 KB/s 14m:13s left 
+Progress: |████------| 36.8% Write: (0x14A00000/0x38000000), 658.09 KB/s 14m:10s left 
+Progress: |████------| 37.1% Write: (0x14C00000/0x38000000), 667.19 KB/s 14m:07s left 
+Progress: |████------| 37.3% Write: (0x14E00000/0x38000000), 698.1 KB/s 14m:04s left 
+Progress: |████------| 37.5% Write: (0x15000000/0x38000000), 663.54 KB/s 14m:01s left 
+Progress: |████------| 37.7% Write: (0x15200000/0x38000000), 621.42 KB/s 13m:59s left 
+Progress: |████------| 37.9% Write: (0x15400000/0x38000000), 660.55 KB/s 13m:56s left 
+Progress: |████------| 38.2% Write: (0x15600000/0x38000000), 654.77 KB/s 13m:53s left 
+Progress: |████------| 38.4% Write: (0x15800000/0x38000000), 679.89 KB/s 13m:50s left 
+Progress: |████------| 38.6% Write: (0x15A00000/0x38000000), 647.78 KB/s 13m:47s left 
+Progress: |████------| 38.8% Write: (0x15C00000/0x38000000), 678.5 KB/s 13m:44s left 
+Progress: |████------| 39.1% Write: (0x15E00000/0x38000000), 646.1 KB/s 13m:42s left 
+Progress: |████------| 39.3% Write: (0x16000000/0x38000000), 688.68 KB/s 13m:39s left 
+Progress: |████------| 39.5% Write: (0x16200000/0x38000000), 670.93 KB/s 13m:36s left 
+Progress: |████------| 39.7% Write: (0x16400000/0x38000000), 678.83 KB/s 13m:33s left 
+Progress: |████------| 40.0% Write: (0x16600000/0x38000000), 668.84 KB/s 13m:30s left 
+Progress: |████------| 40.2% Write: (0x16800000/0x38000000), 674.03 KB/s 13m:27s left 
+Progress: |████------| 40.4% Write: (0x16A00000/0x38000000), 678.35 KB/s 13m:24s left 
+Progress: |████------| 40.6% Write: (0x16C00000/0x38000000), 659.41 KB/s 13m:21s left 
+Progress: |████------| 40.8% Write: (0x16E00000/0x38000000), 650.95 KB/s 13m:18s left 
+Progress: |████------| 41.1% Write: (0x17000000/0x38000000), 661.26 KB/s 13m:15s left 
+Progress: |████------| 41.3% Write: (0x17200000/0x38000000), 636.82 KB/s 13m:12s left 
+Progress: |████------| 41.5% Write: (0x17400000/0x38000000), 659.66 KB/s 13m:10s left 
+Progress: |████------| 41.7% Write: (0x17600000/0x38000000), 674.73 KB/s 13m:07s left 
+Progress: |████------| 42.0% Write: (0x17800000/0x38000000), 699.78 KB/s 13m:03s left 
+Progress: |████------| 42.2% Write: (0x17A00000/0x38000000), 676.1 KB/s 13m:00s left 
+Progress: |████------| 42.4% Write: (0x17C00000/0x38000000), 645.0 KB/s 12m:58s left 
+Progress: |████------| 42.6% Write: (0x17E00000/0x38000000), 675.36 KB/s 12m:55s left 
+Progress: |████------| 42.9% Write: (0x18000000/0x38000000), 679.75 KB/s 12m:52s left 
+Progress: |████------| 43.1% Write: (0x18200000/0x38000000), 698.22 KB/s 12m:48s left 
+Progress: |████------| 43.3% Write: (0x18400000/0x38000000), 686.23 KB/s 12m:45s left 
+Progress: |████------| 43.5% Write: (0x18600000/0x38000000), 685.4 KB/s 12m:42s left 
+Progress: |████------| 43.8% Write: (0x18800000/0x38000000), 689.86 KB/s 12m:39s left 
+Progress: |████------| 44.0% Write: (0x18A00000/0x38000000), 677.3 KB/s 12m:36s left 
+Progress: |████------| 44.2% Write: (0x18C00000/0x38000000), 687.89 KB/s 12m:33s left 
+Progress: |████------| 44.4% Write: (0x18E00000/0x38000000), 680.45 KB/s 12m:30s left 
+Progress: |████------| 44.6% Write: (0x19000000/0x38000000), 679.39 KB/s 12m:27s left 
+Progress: |████------| 44.9% Write: (0x19200000/0x38000000), 677.34 KB/s 12m:24s left 
+Progress: |█████-----| 45.1% Write: (0x19400000/0x38000000), 717.85 KB/s 12m:21s left 
+Progress: |█████-----| 45.3% Write: (0x19600000/0x38000000), 666.67 KB/s 12m:18s left 
+Progress: |█████-----| 45.5% Write: (0x19800000/0x38000000), 685.22 KB/s 12m:15s left 
+Progress: |█████-----| 45.8% Write: (0x19A00000/0x38000000), 674.69 KB/s 12m:12s left 
+Progress: |█████-----| 46.0% Write: (0x19C00000/0x38000000), 714.83 KB/s 12m:09s left 
+Progress: |█████-----| 46.2% Write: (0x19E00000/0x38000000), 692.26 KB/s 12m:06s left 
+Progress: |█████-----| 46.4% Write: (0x1A000000/0x38000000), 687.78 KB/s 12m:03s left 
+Progress: |█████-----| 46.7% Write: (0x1A200000/0x38000000), 676.35 KB/s 12m:00s left 
+Progress: |█████-----| 46.9% Write: (0x1A400000/0x38000000), 670.94 KB/s 11m:57s left 
+Progress: |█████-----| 47.1% Write: (0x1A600000/0x38000000), 666.94 KB/s 11m:54s left 
+Progress: |█████-----| 47.3% Write: (0x1A800000/0x38000000), 673.33 KB/s 11m:51s left 
+Progress: |█████-----| 47.5% Write: (0x1AA00000/0x38000000), 693.4 KB/s 11m:48s left 
+Progress: |█████-----| 47.8% Write: (0x1AC00000/0x38000000), 664.93 KB/s 11m:45s left 
+Progress: |█████-----| 48.0% Write: (0x1AE00000/0x38000000), 683.01 KB/s 11m:42s left 
+Progress: |█████-----| 48.2% Write: (0x1B000000/0x38000000), 675.48 KB/s 11m:39s left 
+Progress: |█████-----| 48.4% Write: (0x1B200000/0x38000000), 653.43 KB/s 11m:36s left 
+Progress: |█████-----| 48.7% Write: (0x1B400000/0x38000000), 668.85 KB/s 11m:33s left 
+Progress: |█████-----| 48.9% Write: (0x1B600000/0x38000000), 672.96 KB/s 11m:30s left 
+Progress: |█████-----| 49.1% Write: (0x1B800000/0x38000000), 684.68 KB/s 11m:27s left 
+Progress: |█████-----| 49.3% Write: (0x1BA00000/0x38000000), 649.16 KB/s 11m:24s left 
+Progress: |█████-----| 49.6% Write: (0x1BC00000/0x38000000), 642.52 KB/s 11m:21s left 
+Progress: |█████-----| 49.8% Write: (0x1BE00000/0x38000000), 646.16 KB/s 11m:18s left 
+Progress: |█████-----| 50.0% Write: (0x1C000000/0x38000000), 674.01 KB/s 11m:15s left 
+Progress: |█████-----| 50.2% Write: (0x1C200000/0x38000000), 642.79 KB/s 11m:12s left 
+Progress: |█████-----| 50.4% Write: (0x1C400000/0x38000000), 660.84 KB/s 11m:09s left 
+Progress: |█████-----| 50.7% Write: (0x1C600000/0x38000000), 670.28 KB/s 11m:07s left 
+Progress: |█████-----| 50.9% Write: (0x1C800000/0x38000000), 645.27 KB/s 11m:04s left 
+Progress: |█████-----| 51.1% Write: (0x1CA00000/0x38000000), 662.15 KB/s 11m:01s left 
+Progress: |█████-----| 51.3% Write: (0x1CC00000/0x38000000), 663.61 KB/s 10m:58s left 
+Progress: |█████-----| 51.6% Write: (0x1CE00000/0x38000000), 670.6 KB/s 10m:55s left 
+Progress: |█████-----| 51.8% Write: (0x1D000000/0x38000000), 655.42 KB/s 10m:52s left 
+Progress: |█████-----| 52.0% Write: (0x1D200000/0x38000000), 664.98 KB/s 10m:49s left 
+Progress: |█████-----| 52.2% Write: (0x1D400000/0x38000000), 642.02 KB/s 10m:46s left 
+Progress: |█████-----| 52.5% Write: (0x1D600000/0x38000000), 678.54 KB/s 10m:43s left 
+Progress: |█████-----| 52.7% Write: (0x1D800000/0x38000000), 692.01 KB/s 10m:40s left 
+Progress: |█████-----| 52.9% Write: (0x1DA00000/0x38000000), 693.94 KB/s 10m:37s left 
+Progress: |█████-----| 53.1% Write: (0x1DC00000/0x38000000), 697.63 KB/s 10m:34s left 
+Progress: |█████-----| 53.3% Write: (0x1DE00000/0x38000000), 693.8 KB/s 10m:31s left 
+Progress: |█████-----| 53.6% Write: (0x1E000000/0x38000000), 690.4 KB/s 10m:28s left 
+Progress: |█████-----| 53.8% Write: (0x1E200000/0x38000000), 695.37 KB/s 10m:24s left 
+Progress: |█████-----| 54.0% Write: (0x1E400000/0x38000000), 678.16 KB/s 10m:21s left 
+Progress: |█████-----| 54.2% Write: (0x1E600000/0x38000000), 682.03 KB/s 10m:18s left 
+Progress: |█████-----| 54.5% Write: (0x1E800000/0x38000000), 707.22 KB/s 10m:15s left 
+Progress: |█████-----| 54.7% Write: (0x1EA00000/0x38000000), 698.36 KB/s 10m:12s left 
+Progress: |█████-----| 54.9% Write: (0x1EC00000/0x38000000), 709.13 KB/s 10m:09s left 
+Progress: |██████----| 55.1% Write: (0x1EE00000/0x38000000), 705.89 KB/s 10m:06s left 
+Progress: |██████----| 55.4% Write: (0x1F000000/0x38000000), 707.74 KB/s 10m:03s left 
+Progress: |██████----| 55.6% Write: (0x1F200000/0x38000000), 667.95 KB/s 10m:00s left 
+Progress: |██████----| 55.8% Write: (0x1F400000/0x38000000), 696.54 KB/s 09m:57s left 
+Progress: |██████----| 56.0% Write: (0x1F600000/0x38000000), 698.02 KB/s 09m:54s left 
+Progress: |██████----| 56.2% Write: (0x1F800000/0x38000000), 689.36 KB/s 09m:51s left 
+Progress: |██████----| 56.5% Write: (0x1FA00000/0x38000000), 692.38 KB/s 09m:48s left 
+Progress: |██████----| 56.7% Write: (0x1FC00000/0x38000000), 685.06 KB/s 09m:45s left 
+Progress: |██████----| 56.9% Write: (0x1FE00000/0x38000000), 682.82 KB/s 09m:42s left 
+Progress: |██████----| 57.1% Write: (0x20000000/0x38000000), 671.14 KB/s 09m:39s left 
+Progress: |██████----| 57.4% Write: (0x20200000/0x38000000), 701.04 KB/s 09m:35s left 
+Progress: |██████----| 57.6% Write: (0x20400000/0x38000000), 699.81 KB/s 09m:32s left 
+Progress: |██████----| 57.8% Write: (0x20600000/0x38000000), 698.24 KB/s 09m:29s left 
+Progress: |██████----| 58.0% Write: (0x20800000/0x38000000), 713.97 KB/s 09m:26s left 
+Progress: |██████----| 58.3% Write: (0x20A00000/0x38000000), 702.29 KB/s 09m:23s left 
+Progress: |██████----| 58.5% Write: (0x20C00000/0x38000000), 705.62 KB/s 09m:20s left 
+Progress: |██████----| 58.7% Write: (0x20E00000/0x38000000), 688.78 KB/s 09m:17s left 
+Progress: |██████----| 58.9% Write: (0x21000000/0x38000000), 686.57 KB/s 09m:14s left 
+Progress: |██████----| 59.2% Write: (0x21200000/0x38000000), 675.78 KB/s 09m:11s left 
+Progress: |██████----| 59.4% Write: (0x21400000/0x38000000), 683.18 KB/s 09m:08s left 
+Progress: |██████----| 59.6% Write: (0x21600000/0x38000000), 709.04 KB/s 09m:05s left 
+Progress: |██████----| 59.8% Write: (0x21800000/0x38000000), 712.49 KB/s 09m:02s left 
+Progress: |██████----| 60.0% Write: (0x21A00000/0x38000000), 731.11 KB/s 08m:59s left 
+Progress: |██████----| 60.3% Write: (0x21C00000/0x38000000), 702.48 KB/s 08m:55s left 
+Progress: |██████----| 60.5% Write: (0x21E00000/0x38000000), 700.64 KB/s 08m:52s left 
+Progress: |██████----| 60.7% Write: (0x22000000/0x38000000), 691.17 KB/s 08m:49s left 
+Progress: |██████----| 60.9% Write: (0x22200000/0x38000000), 724.59 KB/s 08m:46s left 
+Progress: |██████----| 61.2% Write: (0x22400000/0x38000000), 698.44 KB/s 08m:43s left 
+Progress: |██████----| 61.4% Write: (0x22600000/0x38000000), 701.39 KB/s 08m:40s left 
+Progress: |██████----| 61.6% Write: (0x22800000/0x38000000), 683.84 KB/s 08m:37s left 
+Progress: |██████----| 61.8% Write: (0x22A00000/0x38000000), 684.18 KB/s 08m:34s left 
+Progress: |██████----| 62.1% Write: (0x22C00000/0x38000000), 672.23 KB/s 08m:31s left 
+Progress: |██████----| 62.3% Write: (0x22E00000/0x38000000), 666.49 KB/s 08m:28s left 
+Progress: |██████----| 62.5% Write: (0x23000000/0x38000000), 735.66 KB/s 08m:25s left 
+Progress: |██████----| 62.7% Write: (0x23200000/0x38000000), 774.25 KB/s 08m:22s left 
+Progress: |██████----| 62.9% Write: (0x23400000/0x38000000), 781.32 KB/s 08m:19s left 
+Progress: |██████----| 63.2% Write: (0x23600000/0x38000000), 795.19 KB/s 08m:15s left 
+Progress: |██████----| 63.4% Write: (0x23800000/0x38000000), 803.75 KB/s 08m:12s left 
+Progress: |██████----| 63.6% Write: (0x23A00000/0x38000000), 794.82 KB/s 08m:09s left 
+Progress: |██████----| 63.8% Write: (0x23C00000/0x38000000), 799.07 KB/s 08m:06s left 
+Progress: |██████----| 64.1% Write: (0x23E00000/0x38000000), 792.09 KB/s 08m:02s left 
+Progress: |██████----| 64.3% Write: (0x24000000/0x38000000), 802.97 KB/s 07m:59s left 
+Progress: |██████----| 64.5% Write: (0x24200000/0x38000000), 715.26 KB/s 07m:56s left 
+Progress: |██████----| 64.7% Write: (0x24400000/0x38000000), 697.42 KB/s 07m:53s left 
+Progress: |██████----| 65.0% Write: (0x24600000/0x38000000), 727.72 KB/s 07m:50s left 
+Progress: |███████---| 65.2% Write: (0x24800000/0x38000000), 670.45 KB/s 07m:47s left 
+Progress: |███████---| 65.4% Write: (0x24A00000/0x38000000), 713.19 KB/s 07m:44s left 
+Progress: |███████---| 65.6% Write: (0x24C00000/0x38000000), 662.73 KB/s 07m:41s left 
+Progress: |███████---| 65.8% Write: (0x24E00000/0x38000000), 693.51 KB/s 07m:38s left 
+Progress: |███████---| 66.1% Write: (0x25000000/0x38000000), 689.15 KB/s 07m:35s left 
+Progress: |███████---| 66.3% Write: (0x25200000/0x38000000), 685.19 KB/s 07m:32s left 
+Progress: |███████---| 66.5% Write: (0x25400000/0x38000000), 696.9 KB/s 07m:29s left 
+Progress: |███████---| 66.7% Write: (0x25600000/0x38000000), 687.33 KB/s 07m:26s left 
+Progress: |███████---| 67.0% Write: (0x25800000/0x38000000), 696.05 KB/s 07m:23s left 
+Progress: |███████---| 67.2% Write: (0x25A00000/0x38000000), 713.56 KB/s 07m:20s left 
+Progress: |███████---| 67.4% Write: (0x25C00000/0x38000000), 698.12 KB/s 07m:17s left 
+Progress: |███████---| 67.6% Write: (0x25E00000/0x38000000), 686.05 KB/s 07m:14s left 
+Progress: |███████---| 67.9% Write: (0x26000000/0x38000000), 697.37 KB/s 07m:11s left 
+Progress: |███████---| 68.1% Write: (0x26200000/0x38000000), 661.54 KB/s 07m:08s left 
+Progress: |███████---| 68.3% Write: (0x26400000/0x38000000), 645.21 KB/s 07m:05s left 
+Progress: |███████---| 68.5% Write: (0x26600000/0x38000000), 714.22 KB/s 07m:02s left 
+Progress: |███████---| 68.8% Write: (0x26800000/0x38000000), 710.08 KB/s 06m:59s left 
+Progress: |███████---| 69.0% Write: (0x26A00000/0x38000000), 667.4 KB/s 06m:56s left 
+Progress: |███████---| 69.2% Write: (0x26C00000/0x38000000), 690.55 KB/s 06m:53s left 
+Progress: |███████---| 69.4% Write: (0x26E00000/0x38000000), 680.07 KB/s 06m:50s left 
+Progress: |███████---| 69.6% Write: (0x27000000/0x38000000), 707.17 KB/s 06m:47s left 
+Progress: |███████---| 69.9% Write: (0x27200000/0x38000000), 679.9 KB/s 06m:44s left 
+Progress: |███████---| 70.1% Write: (0x27400000/0x38000000), 652.96 KB/s 06m:41s left 
+Progress: |███████---| 70.3% Write: (0x27600000/0x38000000), 708.36 KB/s 06m:38s left 
+Progress: |███████---| 70.5% Write: (0x27800000/0x38000000), 663.59 KB/s 06m:35s left 
+Progress: |███████---| 70.8% Write: (0x27A00000/0x38000000), 714.25 KB/s 06m:32s left 
+Progress: |███████---| 71.0% Write: (0x27C00000/0x38000000), 659.26 KB/s 06m:29s left 
+Progress: |███████---| 71.2% Write: (0x27E00000/0x38000000), 681.88 KB/s 06m:26s left 
+Progress: |███████---| 71.4% Write: (0x28000000/0x38000000), 695.76 KB/s 06m:23s left 
+Progress: |███████---| 71.7% Write: (0x28200000/0x38000000), 674.57 KB/s 06m:20s left 
+Progress: |███████---| 71.9% Write: (0x28400000/0x38000000), 658.41 KB/s 06m:17s left 
+Progress: |███████---| 72.1% Write: (0x28600000/0x38000000), 652.07 KB/s 06m:14s left 
+Progress: |███████---| 72.3% Write: (0x28800000/0x38000000), 673.95 KB/s 06m:11s left 
+Progress: |███████---| 72.5% Write: (0x28A00000/0x38000000), 686.71 KB/s 06m:08s left 
+Progress: |███████---| 72.8% Write: (0x28C00000/0x38000000), 631.57 KB/s 06m:05s left 
+Progress: |███████---| 73.0% Write: (0x28E00000/0x38000000), 667.76 KB/s 06m:02s left 
+Progress: |███████---| 73.2% Write: (0x29000000/0x38000000), 659.97 KB/s 05m:59s left 
+Progress: |███████---| 73.4% Write: (0x29200000/0x38000000), 674.8 KB/s 05m:56s left 
+Progress: |███████---| 73.7% Write: (0x29400000/0x38000000), 666.88 KB/s 05m:53s left 
+Progress: |███████---| 73.9% Write: (0x29600000/0x38000000), 640.68 KB/s 05m:50s left 
+Progress: |███████---| 74.1% Write: (0x29800000/0x38000000), 646.73 KB/s 05m:47s left 
+Progress: |███████---| 74.3% Write: (0x29A00000/0x38000000), 658.35 KB/s 05m:44s left 
+Progress: |███████---| 74.6% Write: (0x29C00000/0x38000000), 672.68 KB/s 05m:41s left 
+Progress: |███████---| 74.8% Write: (0x29E00000/0x38000000), 671.71 KB/s 05m:38s left 
+Progress: |████████--| 75.0% Write: (0x2A000000/0x38000000), 663.89 KB/s 05m:35s left 
+Progress: |████████--| 75.2% Write: (0x2A200000/0x38000000), 659.3 KB/s 05m:32s left 
+Progress: |████████--| 75.4% Write: (0x2A400000/0x38000000), 676.68 KB/s 05m:29s left 
+Progress: |████████--| 75.7% Write: (0x2A600000/0x38000000), 633.46 KB/s 05m:27s left 
+Progress: |████████--| 75.9% Write: (0x2A800000/0x38000000), 684.59 KB/s 05m:24s left 
+Progress: |████████--| 76.1% Write: (0x2AA00000/0x38000000), 664.62 KB/s 05m:21s left 
+Progress: |████████--| 76.3% Write: (0x2AC00000/0x38000000), 655.87 KB/s 05m:18s left 
+Progress: |████████--| 76.6% Write: (0x2AE00000/0x38000000), 645.79 KB/s 05m:15s left 
+Progress: |████████--| 76.8% Write: (0x2B000000/0x38000000), 626.65 KB/s 05m:12s left 
+Progress: |████████--| 77.0% Write: (0x2B200000/0x38000000), 652.81 KB/s 05m:09s left 
+Progress: |████████--| 77.2% Write: (0x2B400000/0x38000000), 643.07 KB/s 05m:06s left 
+Progress: |████████--| 77.5% Write: (0x2B600000/0x38000000), 641.97 KB/s 05m:03s left 
+Progress: |████████--| 77.7% Write: (0x2B800000/0x38000000), 667.1 KB/s 05m:00s left 
+Progress: |████████--| 77.9% Write: (0x2BA00000/0x38000000), 686.93 KB/s 04m:57s left 
+Progress: |████████--| 78.1% Write: (0x2BC00000/0x38000000), 664.62 KB/s 04m:54s left 
+Progress: |████████--| 78.3% Write: (0x2BE00000/0x38000000), 651.39 KB/s 04m:51s left 
+Progress: |████████--| 78.6% Write: (0x2C000000/0x38000000), 665.84 KB/s 04m:48s left 
+Progress: |████████--| 78.8% Write: (0x2C200000/0x38000000), 666.03 KB/s 04m:45s left 
+Progress: |████████--| 79.0% Write: (0x2C400000/0x38000000), 688.29 KB/s 04m:42s left 
+Progress: |████████--| 79.2% Write: (0x2C600000/0x38000000), 659.03 KB/s 04m:39s left 
+Progress: |████████--| 79.5% Write: (0x2C800000/0x38000000), 656.79 KB/s 04m:36s left 
+Progress: |████████--| 79.7% Write: (0x2CA00000/0x38000000), 660.43 KB/s 04m:33s left 
+Progress: |████████--| 79.9% Write: (0x2CC00000/0x38000000), 677.78 KB/s 04m:30s left 
+Progress: |████████--| 80.1% Write: (0x2CE00000/0x38000000), 649.6 KB/s 04m:27s left 
+Progress: |████████--| 80.4% Write: (0x2D000000/0x38000000), 666.85 KB/s 04m:24s left 
+Progress: |████████--| 80.6% Write: (0x2D200000/0x38000000), 638.76 KB/s 04m:21s left 
+Progress: |████████--| 80.8% Write: (0x2D400000/0x38000000), 648.01 KB/s 04m:18s left 
+Progress: |████████--| 81.0% Write: (0x2D600000/0x38000000), 683.38 KB/s 04m:15s left 
+Progress: |████████--| 81.2% Write: (0x2D800000/0x38000000), 649.93 KB/s 04m:12s left 
+Progress: |████████--| 81.5% Write: (0x2DA00000/0x38000000), 656.89 KB/s 04m:09s left 
+Progress: |████████--| 81.7% Write: (0x2DC00000/0x38000000), 661.18 KB/s 04m:06s left 
+Progress: |████████--| 81.9% Write: (0x2DE00000/0x38000000), 649.17 KB/s 04m:03s left 
+Progress: |████████--| 82.1% Write: (0x2E000000/0x38000000), 689.78 KB/s 04m:00s left 
+Progress: |████████--| 82.4% Write: (0x2E200000/0x38000000), 707.15 KB/s 03m:57s left 
+Progress: |████████--| 82.6% Write: (0x2E400000/0x38000000), 689.08 KB/s 03m:54s left 
+Progress: |████████--| 82.8% Write: (0x2E600000/0x38000000), 687.95 KB/s 03m:51s left 
+Progress: |████████--| 83.0% Write: (0x2E800000/0x38000000), 692.81 KB/s 03m:48s left 
+Progress: |████████--| 83.3% Write: (0x2EA00000/0x38000000), 695.18 KB/s 03m:45s left 
+Progress: |████████--| 83.5% Write: (0x2EC00000/0x38000000), 677.7 KB/s 03m:42s left 
+Progress: |████████--| 83.7% Write: (0x2EE00000/0x38000000), 702.28 KB/s 03m:39s left 
+Progress: |████████--| 83.9% Write: (0x2F000000/0x38000000), 663.73 KB/s 03m:36s left 
+Progress: |████████--| 84.2% Write: (0x2F200000/0x38000000), 649.71 KB/s 03m:33s left 
+Progress: |████████--| 84.4% Write: (0x2F400000/0x38000000), 651.84 KB/s 03m:30s left 
+Progress: |████████--| 84.6% Write: (0x2F600000/0x38000000), 666.52 KB/s 03m:27s left 
+Progress: |████████--| 84.8% Write: (0x2F800000/0x38000000), 671.37 KB/s 03m:24s left 
+Progress: |█████████-| 85.0% Write: (0x2FA00000/0x38000000), 647.63 KB/s 03m:21s left 
+Progress: |█████████-| 85.3% Write: (0x2FC00000/0x38000000), 649.64 KB/s 03m:18s left 
+Progress: |█████████-| 85.5% Write: (0x2FE00000/0x38000000), 656.68 KB/s 03m:15s left 
+Progress: |█████████-| 85.7% Write: (0x30000000/0x38000000), 677.77 KB/s 03m:12s left 
+Progress: |█████████-| 85.9% Write: (0x30200000/0x38000000), 675.24 KB/s 03m:09s left 
+Progress: |█████████-| 86.2% Write: (0x30400000/0x38000000), 652.11 KB/s 03m:06s left 
+Progress: |█████████-| 86.4% Write: (0x30600000/0x38000000), 645.52 KB/s 03m:03s left 
+Progress: |█████████-| 86.6% Write: (0x30800000/0x38000000), 663.54 KB/s 03m:00s left 
+Progress: |█████████-| 86.8% Write: (0x30A00000/0x38000000), 665.08 KB/s 02m:57s left 
+Progress: |█████████-| 87.1% Write: (0x30C00000/0x38000000), 652.01 KB/s 02m:54s left 
+Progress: |█████████-| 87.3% Write: (0x30E00000/0x38000000), 650.01 KB/s 02m:51s left 
+Progress: |█████████-| 87.5% Write: (0x31000000/0x38000000), 677.59 KB/s 02m:48s left 
+Progress: |█████████-| 87.7% Write: (0x31200000/0x38000000), 670.38 KB/s 02m:45s left 
+Progress: |█████████-| 87.9% Write: (0x31400000/0x38000000), 678.81 KB/s 02m:42s left 
+Progress: |█████████-| 88.2% Write: (0x31600000/0x38000000), 641.46 KB/s 02m:39s left 
+Progress: |█████████-| 88.4% Write: (0x31800000/0x38000000), 713.22 KB/s 02m:36s left 
+Progress: |█████████-| 88.6% Write: (0x31A00000/0x38000000), 703.03 KB/s 02m:33s left 
+Progress: |█████████-| 88.8% Write: (0x31C00000/0x38000000), 686.89 KB/s 02m:30s left 
+Progress: |█████████-| 89.1% Write: (0x31E00000/0x38000000), 708.86 KB/s 02m:27s left 
+Progress: |█████████-| 89.3% Write: (0x32000000/0x38000000), 694.43 KB/s 02m:24s left 
+Progress: |█████████-| 89.5% Write: (0x32200000/0x38000000), 698.14 KB/s 02m:21s left 
+Progress: |█████████-| 89.7% Write: (0x32400000/0x38000000), 698.92 KB/s 02m:18s left 
+Progress: |█████████-| 90.0% Write: (0x32600000/0x38000000), 673.67 KB/s 02m:15s left 
+Progress: |█████████-| 90.2% Write: (0x32800000/0x38000000), 675.5 KB/s 02m:12s left 
+Progress: |█████████-| 90.4% Write: (0x32A00000/0x38000000), 674.86 KB/s 02m:09s left 
+Progress: |█████████-| 90.6% Write: (0x32C00000/0x38000000), 659.13 KB/s 02m:06s left 
+Progress: |█████████-| 90.8% Write: (0x32E00000/0x38000000), 665.19 KB/s 02m:03s left 
+Progress: |█████████-| 91.1% Write: (0x33000000/0x38000000), 732.95 KB/s 02m:00s left 
+Progress: |█████████-| 91.3% Write: (0x33200000/0x38000000), 678.71 KB/s 01m:57s left 
+Progress: |█████████-| 91.5% Write: (0x33400000/0x38000000), 719.48 KB/s 01m:54s left 
+Progress: |█████████-| 91.7% Write: (0x33600000/0x38000000), 704.52 KB/s 01m:51s left 
+Progress: |█████████-| 92.0% Write: (0x33800000/0x38000000), 708.58 KB/s 01m:48s left 
+Progress: |█████████-| 92.2% Write: (0x33A00000/0x38000000), 700.91 KB/s 01m:45s left 
+Progress: |█████████-| 92.4% Write: (0x33C00000/0x38000000), 716.59 KB/s 01m:42s left 
+Progress: |█████████-| 92.6% Write: (0x33E00000/0x38000000), 708.95 KB/s 01m:39s left 
+Progress: |█████████-| 92.9% Write: (0x34000000/0x38000000), 684.17 KB/s 01m:36s left 
+Progress: |█████████-| 93.1% Write: (0x34200000/0x38000000), 698.35 KB/s 01m:33s left 
+Progress: |█████████-| 93.3% Write: (0x34400000/0x38000000), 699.33 KB/s 01m:30s left 
+Progress: |█████████-| 93.5% Write: (0x34600000/0x38000000), 691.02 KB/s 01m:27s left 
+Progress: |█████████-| 93.8% Write: (0x34800000/0x38000000), 710.31 KB/s 01m:24s left 
+Progress: |█████████-| 94.0% Write: (0x34A00000/0x38000000), 673.0 KB/s 01m:21s left 
+Progress: |█████████-| 94.2% Write: (0x34C00000/0x38000000), 684.73 KB/s 01m:18s left 
+Progress: |█████████-| 94.4% Write: (0x34E00000/0x38000000), 691.87 KB/s 01m:15s left 
+Progress: |█████████-| 94.6% Write: (0x35000000/0x38000000), 706.27 KB/s 01m:12s left 
+Progress: |█████████-| 94.9% Write: (0x35200000/0x38000000), 748.74 KB/s 01m:09s left 
+Progress: |██████████| 95.1% Write: (0x35400000/0x38000000), 710.36 KB/s 01m:06s left 
+Progress: |██████████| 95.3% Write: (0x35600000/0x38000000), 704.81 KB/s 01m:03s left 
+Progress: |██████████| 95.5% Write: (0x35800000/0x38000000), 678.0 KB/s 60s left 
+Progress: |██████████| 95.8% Write: (0x35A00000/0x38000000), 749.52 KB/s 57s left 
+Progress: |██████████| 96.0% Write: (0x35C00000/0x38000000), 713.55 KB/s 54s left 
+Progress: |██████████| 96.2% Write: (0x35E00000/0x38000000), 697.67 KB/s 51s left 
+Progress: |██████████| 96.4% Write: (0x36000000/0x38000000), 703.25 KB/s 48s left 
+Progress: |██████████| 96.7% Write: (0x36200000/0x38000000), 696.19 KB/s 45s left 
+Progress: |██████████| 96.9% Write: (0x36400000/0x38000000), 706.44 KB/s 42s left 
+Progress: |██████████| 97.1% Write: (0x36600000/0x38000000), 688.68 KB/s 39s left 
+Progress: |██████████| 97.3% Write: (0x36800000/0x38000000), 747.97 KB/s 36s left 
+Progress: |██████████| 97.5% Write: (0x36A00000/0x38000000), 705.85 KB/s 33s left 
+Progress: |██████████| 97.8% Write: (0x36C00000/0x38000000), 682.45 KB/s 30s left 
+Progress: |██████████| 98.0% Write: (0x36E00000/0x38000000), 711.92 KB/s 27s left 
+Progress: |██████████| 98.2% Write: (0x37000000/0x38000000), 696.85 KB/s 24s left 
+Progress: |██████████| 98.4% Write: (0x37200000/0x38000000), 694.0 KB/s 21s left 
+Progress: |██████████| 98.7% Write: (0x37400000/0x38000000), 695.28 KB/s 18s left 
+Progress: |██████████| 98.9% Write: (0x37600000/0x38000000), 703.13 KB/s 15s left 
+Progress: |██████████| 99.1% Write: (0x37800000/0x38000000), 676.12 KB/s 12s left 
+Progress: |██████████| 99.3% Write: (0x37A00000/0x38000000), 683.17 KB/s 09s left 
+Progress: |██████████| 99.6% Write: (0x37C00000/0x38000000), 716.51 KB/s 06s left 
+Progress: |██████████| 99.8% Write: (0x37E00000/0x38000000), 675.89 KB/s 03s left 
+Progress: |██████████| 100.0% Write: (0x38000000/0x38000000), 687.65 KB/s  
+[04:03:16]   OK
+[04:03:17] write tee_a @0xa140000 len 0x500000 <- tee_a.bin
+
+Done |████------| 40.0% Write: (0x200000/0x500000),0.00 MB/s
+Progress: |████████--| 80.0% Write: (0x400000/0x500000), 1.34 MB/s  
+Progress: |██████████| 100.0% Write: (0x500000/0x500000), 360.82 KB/s  
+[04:03:24]   OK
+[04:03:25] write tee_b @0xa640000 len 0x500000 <- tee_b.bin
+
+Done |████------| 40.0% Write: (0x200000/0x500000),0.00 MB/s
+Progress: |████████--| 80.0% Write: (0x400000/0x500000), 1.3 MB/s  
+Progress: |██████████| 100.0% Write: (0x500000/0x500000), 330.7 KB/s  
+[04:03:33]   OK
+[04:03:33] write vendor_a @0x7d000000 len 0x10000000 <- vendor_a.bin
+
+Done |----------| 0.8% Write: (0x200000/0x10000000),0.00 MB/s
+Progress: |----------| 1.6% Write: (0x400000/0x10000000), 1.25 MB/s 03m:19s left 
+Progress: |----------| 2.3% Write: (0x600000/0x10000000), 642.51 KB/s 04m:25s left 
+Progress: |----------| 3.1% Write: (0x800000/0x10000000), 630.96 KB/s 04m:57s left 
+Progress: |----------| 3.9% Write: (0xA00000/0x10000000), 632.46 KB/s 05m:15s left 
+Progress: |----------| 4.7% Write: (0xC00000/0x10000000), 679.91 KB/s 05m:22s left 
+Progress: |█---------| 5.5% Write: (0xE00000/0x10000000), 658.64 KB/s 05m:27s left 
+Progress: |█---------| 6.2% Write: (0x1000000/0x10000000), 623.33 KB/s 05m:33s left 
+Progress: |█---------| 7.0% Write: (0x1200000/0x10000000), 634.71 KB/s 05m:36s left 
+Progress: |█---------| 7.8% Write: (0x1400000/0x10000000), 644.22 KB/s 05m:38s left 
+Progress: |█---------| 8.6% Write: (0x1600000/0x10000000), 633.47 KB/s 05m:39s left 
+Progress: |█---------| 9.4% Write: (0x1800000/0x10000000), 662.6 KB/s 05m:38s left 
+Progress: |█---------| 10.2% Write: (0x1A00000/0x10000000), 636.64 KB/s 05m:37s left 
+Progress: |█---------| 10.9% Write: (0x1C00000/0x10000000), 634.18 KB/s 05m:37s left 
+Progress: |█---------| 11.7% Write: (0x1E00000/0x10000000), 668.92 KB/s 05m:35s left 
+Progress: |█---------| 12.5% Write: (0x2000000/0x10000000), 640.51 KB/s 05m:33s left 
+Progress: |█---------| 13.3% Write: (0x2200000/0x10000000), 642.69 KB/s 05m:32s left 
+Progress: |█---------| 14.1% Write: (0x2400000/0x10000000), 655.14 KB/s 05m:29s left 
+Progress: |█---------| 14.8% Write: (0x2600000/0x10000000), 661.29 KB/s 05m:27s left 
+Progress: |██--------| 15.6% Write: (0x2800000/0x10000000), 682.67 KB/s 05m:24s left 
+Progress: |██--------| 16.4% Write: (0x2A00000/0x10000000), 663.25 KB/s 05m:21s left 
+Progress: |██--------| 17.2% Write: (0x2C00000/0x10000000), 655.16 KB/s 05m:19s left 
+Progress: |██--------| 18.0% Write: (0x2E00000/0x10000000), 677.65 KB/s 05m:16s left 
+Progress: |██--------| 18.8% Write: (0x3000000/0x10000000), 653.62 KB/s 05m:14s left 
+Progress: |██--------| 19.5% Write: (0x3200000/0x10000000), 657.14 KB/s 05m:11s left 
+Progress: |██--------| 20.3% Write: (0x3400000/0x10000000), 652.86 KB/s 05m:08s left 
+Progress: |██--------| 21.1% Write: (0x3600000/0x10000000), 654.99 KB/s 05m:06s left 
+Progress: |██--------| 21.9% Write: (0x3800000/0x10000000), 666.0 KB/s 05m:03s left 
+Progress: |██--------| 22.7% Write: (0x3A00000/0x10000000), 612.97 KB/s 05m:01s left 
+Progress: |██--------| 23.4% Write: (0x3C00000/0x10000000), 634.94 KB/s 04m:58s left 
+Progress: |██--------| 24.2% Write: (0x3E00000/0x10000000), 651.75 KB/s 04m:56s left 
+Progress: |██--------| 25.0% Write: (0x4000000/0x10000000), 621.44 KB/s 04m:53s left 
+Progress: |███-------| 25.8% Write: (0x4200000/0x10000000), 666.03 KB/s 04m:50s left 
+Progress: |███-------| 26.6% Write: (0x4400000/0x10000000), 649.31 KB/s 04m:47s left 
+Progress: |███-------| 27.3% Write: (0x4600000/0x10000000), 642.43 KB/s 04m:45s left 
+Progress: |███-------| 28.1% Write: (0x4800000/0x10000000), 659.49 KB/s 04m:42s left 
+Progress: |███-------| 28.9% Write: (0x4A00000/0x10000000), 657.0 KB/s 04m:39s left 
+Progress: |███-------| 29.7% Write: (0x4C00000/0x10000000), 682.7 KB/s 04m:36s left 
+Progress: |███-------| 30.5% Write: (0x4E00000/0x10000000), 653.83 KB/s 04m:33s left 
+Progress: |███-------| 31.2% Write: (0x5000000/0x10000000), 651.41 KB/s 04m:30s left 
+Progress: |███-------| 32.0% Write: (0x5200000/0x10000000), 639.35 KB/s 04m:27s left 
+Progress: |███-------| 32.8% Write: (0x5400000/0x10000000), 653.38 KB/s 04m:24s left 
+Progress: |███-------| 33.6% Write: (0x5600000/0x10000000), 637.99 KB/s 04m:21s left 
+Progress: |███-------| 34.4% Write: (0x5800000/0x10000000), 634.47 KB/s 04m:18s left 
+Progress: |████------| 35.2% Write: (0x5A00000/0x10000000), 671.69 KB/s 04m:15s left 
+Progress: |████------| 35.9% Write: (0x5C00000/0x10000000), 671.22 KB/s 04m:12s left 
+Progress: |████------| 36.7% Write: (0x5E00000/0x10000000), 683.84 KB/s 04m:09s left 
+Progress: |████------| 37.5% Write: (0x6000000/0x10000000), 671.52 KB/s 04m:06s left 
+Progress: |████------| 38.3% Write: (0x6200000/0x10000000), 659.86 KB/s 04m:03s left 
+Progress: |████------| 39.1% Write: (0x6400000/0x10000000), 674.05 KB/s 04m:00s left 
+Progress: |████------| 39.8% Write: (0x6600000/0x10000000), 656.17 KB/s 03m:57s left 
+Progress: |████------| 40.6% Write: (0x6800000/0x10000000), 641.75 KB/s 03m:54s left 
+Progress: |████------| 41.4% Write: (0x6A00000/0x10000000), 659.25 KB/s 03m:51s left 
+Progress: |████------| 42.2% Write: (0x6C00000/0x10000000), 647.28 KB/s 03m:48s left 
+Progress: |████------| 43.0% Write: (0x6E00000/0x10000000), 661.71 KB/s 03m:45s left 
+Progress: |████------| 43.8% Write: (0x7000000/0x10000000), 628.1 KB/s 03m:42s left 
+Progress: |████------| 44.5% Write: (0x7200000/0x10000000), 628.86 KB/s 03m:39s left 
+Progress: |█████-----| 45.3% Write: (0x7400000/0x10000000), 682.82 KB/s 03m:36s left 
+Progress: |█████-----| 46.1% Write: (0x7600000/0x10000000), 672.0 KB/s 03m:33s left 
+Progress: |█████-----| 46.9% Write: (0x7800000/0x10000000), 681.73 KB/s 03m:29s left 
+Progress: |█████-----| 47.7% Write: (0x7A00000/0x10000000), 664.77 KB/s 03m:26s left 
+Progress: |█████-----| 48.4% Write: (0x7C00000/0x10000000), 655.28 KB/s 03m:23s left 
+Progress: |█████-----| 49.2% Write: (0x7E00000/0x10000000), 664.05 KB/s 03m:20s left 
+Progress: |█████-----| 50.0% Write: (0x8000000/0x10000000), 653.82 KB/s 03m:17s left 
+Progress: |█████-----| 50.8% Write: (0x8200000/0x10000000), 682.46 KB/s 03m:14s left 
+Progress: |█████-----| 51.6% Write: (0x8400000/0x10000000), 648.84 KB/s 03m:11s left 
+Progress: |█████-----| 52.3% Write: (0x8600000/0x10000000), 668.59 KB/s 03m:08s left 
+Progress: |█████-----| 53.1% Write: (0x8800000/0x10000000), 682.52 KB/s 03m:05s left 
+Progress: |█████-----| 53.9% Write: (0x8A00000/0x10000000), 648.57 KB/s 03m:02s left 
+Progress: |█████-----| 54.7% Write: (0x8C00000/0x10000000), 628.29 KB/s 02m:59s left 
+Progress: |██████----| 55.5% Write: (0x8E00000/0x10000000), 678.61 KB/s 02m:56s left 
+Progress: |██████----| 56.2% Write: (0x9000000/0x10000000), 671.06 KB/s 02m:52s left 
+Progress: |██████----| 57.0% Write: (0x9200000/0x10000000), 674.46 KB/s 02m:49s left 
+Progress: |██████----| 57.8% Write: (0x9400000/0x10000000), 644.52 KB/s 02m:46s left 
+Progress: |██████----| 58.6% Write: (0x9600000/0x10000000), 650.93 KB/s 02m:43s left 
+Progress: |██████----| 59.4% Write: (0x9800000/0x10000000), 655.56 KB/s 02m:40s left 
+Progress: |██████----| 60.2% Write: (0x9A00000/0x10000000), 648.89 KB/s 02m:37s left 
+Progress: |██████----| 60.9% Write: (0x9C00000/0x10000000), 654.81 KB/s 02m:34s left 
+Progress: |██████----| 61.7% Write: (0x9E00000/0x10000000), 643.15 KB/s 02m:31s left 
+Progress: |██████----| 62.5% Write: (0xA000000/0x10000000), 656.68 KB/s 02m:28s left 
+Progress: |██████----| 63.3% Write: (0xA200000/0x10000000), 663.11 KB/s 02m:25s left 
+Progress: |██████----| 64.1% Write: (0xA400000/0x10000000), 661.85 KB/s 02m:22s left 
+Progress: |██████----| 64.8% Write: (0xA600000/0x10000000), 682.97 KB/s 02m:19s left 
+Progress: |███████---| 65.6% Write: (0xA800000/0x10000000), 650.6 KB/s 02m:16s left 
+Progress: |███████---| 66.4% Write: (0xAA00000/0x10000000), 628.57 KB/s 02m:13s left 
+Progress: |███████---| 67.2% Write: (0xAC00000/0x10000000), 693.15 KB/s 02m:09s left 
+Progress: |███████---| 68.0% Write: (0xAE00000/0x10000000), 621.92 KB/s 02m:06s left 
+Progress: |███████---| 68.8% Write: (0xB000000/0x10000000), 673.02 KB/s 02m:03s left 
+Progress: |███████---| 69.5% Write: (0xB200000/0x10000000), 688.23 KB/s 02m:00s left 
+Progress: |███████---| 70.3% Write: (0xB400000/0x10000000), 695.3 KB/s 01m:57s left 
+Progress: |███████---| 71.1% Write: (0xB600000/0x10000000), 664.13 KB/s 01m:54s left 
+Progress: |███████---| 71.9% Write: (0xB800000/0x10000000), 683.95 KB/s 01m:51s left 
+Progress: |███████---| 72.7% Write: (0xBA00000/0x10000000), 639.1 KB/s 01m:48s left 
+Progress: |███████---| 73.4% Write: (0xBC00000/0x10000000), 620.69 KB/s 01m:45s left 
+Progress: |███████---| 74.2% Write: (0xBE00000/0x10000000), 628.66 KB/s 01m:42s left 
+Progress: |████████--| 75.0% Write: (0xC000000/0x10000000), 636.29 KB/s 01m:39s left 
+Progress: |████████--| 75.8% Write: (0xC200000/0x10000000), 662.45 KB/s 01m:35s left 
+Progress: |████████--| 76.6% Write: (0xC400000/0x10000000), 648.06 KB/s 01m:32s left 
+Progress: |████████--| 77.3% Write: (0xC600000/0x10000000), 669.39 KB/s 01m:29s left 
+Progress: |████████--| 78.1% Write: (0xC800000/0x10000000), 658.31 KB/s 01m:26s left 
+Progress: |████████--| 78.9% Write: (0xCA00000/0x10000000), 663.11 KB/s 01m:23s left 
+Progress: |████████--| 79.7% Write: (0xCC00000/0x10000000), 677.24 KB/s 01m:20s left 
+Progress: |████████--| 80.5% Write: (0xCE00000/0x10000000), 700.49 KB/s 01m:17s left 
+Progress: |████████--| 81.2% Write: (0xD000000/0x10000000), 730.81 KB/s 01m:14s left 
+Progress: |████████--| 82.0% Write: (0xD200000/0x10000000), 680.32 KB/s 01m:11s left 
+Progress: |████████--| 82.8% Write: (0xD400000/0x10000000), 670.18 KB/s 01m:07s left 
+Progress: |████████--| 83.6% Write: (0xD600000/0x10000000), 690.44 KB/s 01m:04s left 
+Progress: |████████--| 84.4% Write: (0xD800000/0x10000000), 695.1 KB/s 01m:01s left 
+Progress: |█████████-| 85.2% Write: (0xDA00000/0x10000000), 723.23 KB/s 58s left 
+Progress: |█████████-| 85.9% Write: (0xDC00000/0x10000000), 692.71 KB/s 55s left 
+Progress: |█████████-| 86.7% Write: (0xDE00000/0x10000000), 682.71 KB/s 52s left 
+Progress: |█████████-| 87.5% Write: (0xE000000/0x10000000), 698.83 KB/s 49s left 
+Progress: |█████████-| 88.3% Write: (0xE200000/0x10000000), 710.6 KB/s 46s left 
+Progress: |█████████-| 89.1% Write: (0xE400000/0x10000000), 735.43 KB/s 43s left 
+Progress: |█████████-| 89.8% Write: (0xE600000/0x10000000), 682.4 KB/s 39s left 
+Progress: |█████████-| 90.6% Write: (0xE800000/0x10000000), 685.81 KB/s 36s left 
+Progress: |█████████-| 91.4% Write: (0xEA00000/0x10000000), 699.74 KB/s 33s left 
+Progress: |█████████-| 92.2% Write: (0xEC00000/0x10000000), 682.05 KB/s 30s left 
+Progress: |█████████-| 93.0% Write: (0xEE00000/0x10000000), 721.66 KB/s 27s left 
+Progress: |█████████-| 93.8% Write: (0xF000000/0x10000000), 698.13 KB/s 24s left 
+Progress: |█████████-| 94.5% Write: (0xF200000/0x10000000), 688.4 KB/s 21s left 
+Progress: |██████████| 95.3% Write: (0xF400000/0x10000000), 691.55 KB/s 18s left 
+Progress: |██████████| 96.1% Write: (0xF600000/0x10000000), 699.89 KB/s 15s left 
+Progress: |██████████| 96.9% Write: (0xF800000/0x10000000), 693.89 KB/s 12s left 
+Progress: |██████████| 97.7% Write: (0xFA00000/0x10000000), 669.45 KB/s 09s left 
+Progress: |██████████| 98.4% Write: (0xFC00000/0x10000000), 699.16 KB/s 06s left 
+Progress: |██████████| 99.2% Write: (0xFE00000/0x10000000), 697.71 KB/s 03s left 
+Progress: |██████████| 100.0% Write: (0x10000000/0x10000000), 704.05 KB/s  
+[04:10:09]   OK
+[04:10:09] write vendor_b @0x8d000000 len 0x10000000 <- vendor_b.bin
+
+Done |----------| 0.8% Write: (0x200000/0x10000000),0.00 MB/s
+Progress: |----------| 1.6% Write: (0x400000/0x10000000), 1.37 MB/s 03m:03s left 
+Progress: |----------| 2.3% Write: (0x600000/0x10000000), 671.46 KB/s 04m:08s left 
+Progress: |----------| 3.1% Write: (0x800000/0x10000000), 669.29 KB/s 04m:39s left 
+Progress: |----------| 3.9% Write: (0xA00000/0x10000000), 679.09 KB/s 04m:56s left 
+Progress: |----------| 4.7% Write: (0xC00000/0x10000000), 691.77 KB/s 05m:04s left 
+Progress: |█---------| 5.5% Write: (0xE00000/0x10000000), 711.46 KB/s 05m:09s left 
+Progress: |█---------| 6.2% Write: (0x1000000/0x10000000), 686.34 KB/s 05m:12s left 
+Progress: |█---------| 7.0% Write: (0x1200000/0x10000000), 676.04 KB/s 05m:15s left 
+Progress: |█---------| 7.8% Write: (0x1400000/0x10000000), 677.39 KB/s 05m:17s left 
+Progress: |█---------| 8.6% Write: (0x1600000/0x10000000), 684.76 KB/s 05m:18s left 
+Progress: |█---------| 9.4% Write: (0x1800000/0x10000000), 688.28 KB/s 05m:17s left 
+Progress: |█---------| 10.2% Write: (0x1A00000/0x10000000), 692.09 KB/s 05m:17s left 
+Progress: |█---------| 10.9% Write: (0x1C00000/0x10000000), 693.01 KB/s 05m:15s left 
+Progress: |█---------| 11.7% Write: (0x1E00000/0x10000000), 687.77 KB/s 05m:14s left 
+Progress: |█---------| 12.5% Write: (0x2000000/0x10000000), 691.1 KB/s 05m:13s left 
+Progress: |█---------| 13.3% Write: (0x2200000/0x10000000), 693.71 KB/s 05m:11s left 
+Progress: |█---------| 14.1% Write: (0x2400000/0x10000000), 704.6 KB/s 05m:09s left 
+Progress: |█---------| 14.8% Write: (0x2600000/0x10000000), 677.33 KB/s 05m:07s left 
+Progress: |██--------| 15.6% Write: (0x2800000/0x10000000), 685.0 KB/s 05m:05s left 
+Progress: |██--------| 16.4% Write: (0x2A00000/0x10000000), 665.7 KB/s 05m:04s left 
+Progress: |██--------| 17.2% Write: (0x2C00000/0x10000000), 696.0 KB/s 05m:01s left 
+Progress: |██--------| 18.0% Write: (0x2E00000/0x10000000), 684.15 KB/s 04m:59s left 
+Progress: |██--------| 18.8% Write: (0x3000000/0x10000000), 691.6 KB/s 04m:57s left 
+Progress: |██--------| 19.5% Write: (0x3200000/0x10000000), 676.79 KB/s 04m:55s left 
+Progress: |██--------| 20.3% Write: (0x3400000/0x10000000), 682.08 KB/s 04m:52s left 
+Progress: |██--------| 21.1% Write: (0x3600000/0x10000000), 687.9 KB/s 04m:50s left 
+Progress: |██--------| 21.9% Write: (0x3800000/0x10000000), 689.8 KB/s 04m:47s left 
+Progress: |██--------| 22.7% Write: (0x3A00000/0x10000000), 652.53 KB/s 04m:45s left 
+Progress: |██--------| 23.4% Write: (0x3C00000/0x10000000), 663.22 KB/s 04m:43s left 
+Progress: |██--------| 24.2% Write: (0x3E00000/0x10000000), 658.71 KB/s 04m:41s left 
+Progress: |██--------| 25.0% Write: (0x4000000/0x10000000), 693.69 KB/s 04m:38s left 
+Progress: |███-------| 25.8% Write: (0x4200000/0x10000000), 705.17 KB/s 04m:35s left 
+Progress: |███-------| 26.6% Write: (0x4400000/0x10000000), 686.58 KB/s 04m:32s left 
+Progress: |███-------| 27.3% Write: (0x4600000/0x10000000), 640.97 KB/s 04m:30s left 
+Progress: |███-------| 28.1% Write: (0x4800000/0x10000000), 678.33 KB/s 04m:28s left 
+Progress: |███-------| 28.9% Write: (0x4A00000/0x10000000), 655.3 KB/s 04m:25s left 
+Progress: |███-------| 29.7% Write: (0x4C00000/0x10000000), 652.63 KB/s 04m:23s left 
+Progress: |███-------| 30.5% Write: (0x4E00000/0x10000000), 673.51 KB/s 04m:20s left 
+Progress: |███-------| 31.2% Write: (0x5000000/0x10000000), 654.61 KB/s 04m:18s left 
+Progress: |███-------| 32.0% Write: (0x5200000/0x10000000), 668.78 KB/s 04m:15s left 
+Progress: |███-------| 32.8% Write: (0x5400000/0x10000000), 650.68 KB/s 04m:13s left 
+Progress: |███-------| 33.6% Write: (0x5600000/0x10000000), 655.86 KB/s 04m:10s left 
+Progress: |███-------| 34.4% Write: (0x5800000/0x10000000), 654.9 KB/s 04m:07s left 
+Progress: |████------| 35.2% Write: (0x5A00000/0x10000000), 660.49 KB/s 04m:05s left 
+Progress: |████------| 35.9% Write: (0x5C00000/0x10000000), 640.77 KB/s 04m:02s left 
+Progress: |████------| 36.7% Write: (0x5E00000/0x10000000), 669.41 KB/s 03m:59s left 
+Progress: |████------| 37.5% Write: (0x6000000/0x10000000), 669.57 KB/s 03m:57s left 
+Progress: |████------| 38.3% Write: (0x6200000/0x10000000), 660.21 KB/s 03m:54s left 
+Progress: |████------| 39.1% Write: (0x6400000/0x10000000), 671.18 KB/s 03m:51s left 
+Progress: |████------| 39.8% Write: (0x6600000/0x10000000), 662.5 KB/s 03m:48s left 
+Progress: |████------| 40.6% Write: (0x6800000/0x10000000), 655.65 KB/s 03m:45s left 
+Progress: |████------| 41.4% Write: (0x6A00000/0x10000000), 652.81 KB/s 03m:43s left 
+Progress: |████------| 42.2% Write: (0x6C00000/0x10000000), 664.96 KB/s 03m:40s left 
+Progress: |████------| 43.0% Write: (0x6E00000/0x10000000), 657.93 KB/s 03m:37s left 
+Progress: |████------| 43.8% Write: (0x7000000/0x10000000), 634.23 KB/s 03m:34s left 
+Progress: |████------| 44.5% Write: (0x7200000/0x10000000), 669.05 KB/s 03m:32s left 
+Progress: |█████-----| 45.3% Write: (0x7400000/0x10000000), 640.32 KB/s 03m:29s left 
+Progress: |█████-----| 46.1% Write: (0x7600000/0x10000000), 640.22 KB/s 03m:26s left 
+Progress: |█████-----| 46.9% Write: (0x7800000/0x10000000), 630.74 KB/s 03m:23s left 
+Progress: |█████-----| 47.7% Write: (0x7A00000/0x10000000), 657.52 KB/s 03m:20s left 
+Progress: |█████-----| 48.4% Write: (0x7C00000/0x10000000), 660.0 KB/s 03m:18s left 
+Progress: |█████-----| 49.2% Write: (0x7E00000/0x10000000), 638.43 KB/s 03m:15s left 
+Progress: |█████-----| 50.0% Write: (0x8000000/0x10000000), 649.71 KB/s 03m:12s left 
+Progress: |█████-----| 50.8% Write: (0x8200000/0x10000000), 631.2 KB/s 03m:09s left 
+Progress: |█████-----| 51.6% Write: (0x8400000/0x10000000), 652.02 KB/s 03m:06s left 
+Progress: |█████-----| 52.3% Write: (0x8600000/0x10000000), 638.31 KB/s 03m:03s left 
+Progress: |█████-----| 53.1% Write: (0x8800000/0x10000000), 641.74 KB/s 03m:01s left 
+Progress: |█████-----| 53.9% Write: (0x8A00000/0x10000000), 647.2 KB/s 02m:58s left 
+Progress: |█████-----| 54.7% Write: (0x8C00000/0x10000000), 656.18 KB/s 02m:55s left 
+Progress: |██████----| 55.5% Write: (0x8E00000/0x10000000), 638.69 KB/s 02m:52s left 
+Progress: |██████----| 56.2% Write: (0x9000000/0x10000000), 664.36 KB/s 02m:49s left 
+Progress: |██████----| 57.0% Write: (0x9200000/0x10000000), 661.38 KB/s 02m:46s left 
+Progress: |██████----| 57.8% Write: (0x9400000/0x10000000), 679.23 KB/s 02m:43s left 
+Progress: |██████----| 58.6% Write: (0x9600000/0x10000000), 656.32 KB/s 02m:40s left 
+Progress: |██████----| 59.4% Write: (0x9800000/0x10000000), 671.8 KB/s 02m:37s left 
+Progress: |██████----| 60.2% Write: (0x9A00000/0x10000000), 654.46 KB/s 02m:34s left 
+Progress: |██████----| 60.9% Write: (0x9C00000/0x10000000), 650.22 KB/s 02m:31s left 
+Progress: |██████----| 61.7% Write: (0x9E00000/0x10000000), 638.06 KB/s 02m:28s left 
+Progress: |██████----| 62.5% Write: (0xA000000/0x10000000), 668.27 KB/s 02m:25s left 
+Progress: |██████----| 63.3% Write: (0xA200000/0x10000000), 617.27 KB/s 02m:22s left 
+Progress: |██████----| 64.1% Write: (0xA400000/0x10000000), 650.34 KB/s 02m:19s left 
+Progress: |██████----| 64.8% Write: (0xA600000/0x10000000), 658.29 KB/s 02m:16s left 
+Progress: |███████---| 65.6% Write: (0xA800000/0x10000000), 645.01 KB/s 02m:13s left 
+Progress: |███████---| 66.4% Write: (0xAA00000/0x10000000), 669.73 KB/s 02m:10s left 
+Progress: |███████---| 67.2% Write: (0xAC00000/0x10000000), 661.74 KB/s 02m:07s left 
+Progress: |███████---| 68.0% Write: (0xAE00000/0x10000000), 654.94 KB/s 02m:04s left 
+Progress: |███████---| 68.8% Write: (0xB000000/0x10000000), 657.27 KB/s 02m:01s left 
+Progress: |███████---| 69.5% Write: (0xB200000/0x10000000), 650.69 KB/s 01m:58s left 
+Progress: |███████---| 70.3% Write: (0xB400000/0x10000000), 682.41 KB/s 01m:55s left 
+Progress: |███████---| 71.1% Write: (0xB600000/0x10000000), 628.84 KB/s 01m:52s left 
+Progress: |███████---| 71.9% Write: (0xB800000/0x10000000), 662.74 KB/s 01m:49s left 
+Progress: |███████---| 72.7% Write: (0xBA00000/0x10000000), 642.18 KB/s 01m:46s left 
+Progress: |███████---| 73.4% Write: (0xBC00000/0x10000000), 648.18 KB/s 01m:43s left 
+Progress: |███████---| 74.2% Write: (0xBE00000/0x10000000), 668.36 KB/s 01m:40s left 
+Progress: |████████--| 75.0% Write: (0xC000000/0x10000000), 657.32 KB/s 01m:37s left 
+Progress: |████████--| 75.8% Write: (0xC200000/0x10000000), 652.16 KB/s 01m:34s left 
+Progress: |████████--| 76.6% Write: (0xC400000/0x10000000), 661.04 KB/s 01m:31s left 
+Progress: |████████--| 77.3% Write: (0xC600000/0x10000000), 627.74 KB/s 01m:28s left 
+Progress: |████████--| 78.1% Write: (0xC800000/0x10000000), 652.7 KB/s 01m:25s left 
+Progress: |████████--| 78.9% Write: (0xCA00000/0x10000000), 656.91 KB/s 01m:22s left 
+Progress: |████████--| 79.7% Write: (0xCC00000/0x10000000), 663.8 KB/s 01m:19s left 
+Progress: |████████--| 80.5% Write: (0xCE00000/0x10000000), 665.45 KB/s 01m:16s left 
+Progress: |████████--| 81.2% Write: (0xD000000/0x10000000), 652.79 KB/s 01m:13s left 
+Progress: |████████--| 82.0% Write: (0xD200000/0x10000000), 677.52 KB/s 01m:10s left 
+Progress: |████████--| 82.8% Write: (0xD400000/0x10000000), 665.2 KB/s 01m:07s left 
+Progress: |████████--| 83.6% Write: (0xD600000/0x10000000), 665.25 KB/s 01m:04s left 
+Progress: |████████--| 84.4% Write: (0xD800000/0x10000000), 658.38 KB/s 01m:01s left 
+Progress: |█████████-| 85.2% Write: (0xDA00000/0x10000000), 629.64 KB/s 58s left 
+Progress: |█████████-| 85.9% Write: (0xDC00000/0x10000000), 649.1 KB/s 55s left 
+Progress: |█████████-| 86.7% Write: (0xDE00000/0x10000000), 668.6 KB/s 52s left 
+Progress: |█████████-| 87.5% Write: (0xE000000/0x10000000), 664.58 KB/s 48s left 
+Progress: |█████████-| 88.3% Write: (0xE200000/0x10000000), 662.02 KB/s 45s left 
+Progress: |█████████-| 89.1% Write: (0xE400000/0x10000000), 672.75 KB/s 42s left 
+Progress: |█████████-| 89.8% Write: (0xE600000/0x10000000), 646.98 KB/s 39s left 
+Progress: |█████████-| 90.6% Write: (0xE800000/0x10000000), 669.63 KB/s 36s left 
+Progress: |█████████-| 91.4% Write: (0xEA00000/0x10000000), 632.53 KB/s 33s left 
+Progress: |█████████-| 92.2% Write: (0xEC00000/0x10000000), 663.95 KB/s 30s left 
+Progress: |█████████-| 93.0% Write: (0xEE00000/0x10000000), 666.18 KB/s 27s left 
+Progress: |█████████-| 93.8% Write: (0xF000000/0x10000000), 659.88 KB/s 24s left 
+Progress: |█████████-| 94.5% Write: (0xF200000/0x10000000), 662.78 KB/s 21s left 
+Progress: |██████████| 95.3% Write: (0xF400000/0x10000000), 681.23 KB/s 18s left 
+Progress: |██████████| 96.1% Write: (0xF600000/0x10000000), 681.65 KB/s 15s left 
+Progress: |██████████| 96.9% Write: (0xF800000/0x10000000), 648.72 KB/s 12s left 
+Progress: |██████████| 97.7% Write: (0xFA00000/0x10000000), 611.83 KB/s 09s left 
+Progress: |██████████| 98.4% Write: (0xFC00000/0x10000000), 684.61 KB/s 06s left 
+Progress: |██████████| 99.2% Write: (0xFE00000/0x10000000), 659.62 KB/s 03s left 
+Progress: |██████████| 100.0% Write: (0x10000000/0x10000000), 654.09 KB/s  
+[04:16:45]   OK
+[04:16:45] stage boot1: write preloader_boot1.bin
+
+Done |██████████| 100.0% Write: (0x200000/0x200000),0.00 MB/s
+[04:16:48]   boot1 OK
+[04:16:48] stage restore: proinfo / nvram / para
+[04:16:49] write proinfo @0x80000 len 0x300000 <- proinfo.bin
+
+Done |███████---| 66.7% Write: (0x200000/0x300000),0.00 MB/s
+Progress: |██████████| 100.0% Write: (0x300000/0x300000), 1.03 MB/s  
+[04:16:54]   OK
+[04:16:54] write nvram @0x380000 len 0x500000 <- nvram.bin
+
+Done |████------| 40.0% Write: (0x200000/0x500000),0.00 MB/s
+Progress: |████████--| 80.0% Write: (0x400000/0x500000), 1.34 MB/s  
+Progress: |██████████| 100.0% Write: (0x500000/0x500000), 340.09 KB/s  
+[04:17:02]   OK
+[04:17:02] write para @0x6dc0000 len 0x80000 <- para.bin
+
+Done |██████████| 100.0% Write: (0x80000/0x80000),0.00 MB/s
+[04:17:03]   OK
+[04:17:03] stage seccfg: write unlocked seccfg (lock_state=3)
+[04:17:03] write seccfg @0x4c80000 len 0x40000 <- seccfg_unlocked.bin
+
+Done |██████████| 100.0% Write: (0x40000/0x40000),0.00 MB/s
+[04:17:04]   OK
+[04:17:04] stage verify: reading back key partition heads
+[04:17:04]   boot_a       head=414e44524f494421 OK
+[04:17:04]   boot_b       head=414e44524f494421 OK
+DAXFlash
+DAXFlash - [LIB]: [31mRead completed with error status[0m

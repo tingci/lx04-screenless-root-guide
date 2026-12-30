@@ -1,0 +1,18 @@
+# ---- run-time outputs (created by the scripts) ----
+/backup/
+/build/
+/logs/
+
+# ---- local temp ----
+__pycache__/
+*.pyc
+_testbuild/
+
+# ---- downloaded tools (run scripts/get_tools.ps1) ----
+tools/mtkclient/
+tools/platform-tools/
+tools/Magisk-*.apk
+
+# ---- anything marked private ----
+*.private
+*.private.*

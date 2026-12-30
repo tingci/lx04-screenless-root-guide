@@ -1,0 +1,60 @@
+# LX04 final verified state (2026-12-30, before archiving)
+# Captured live over USB ADB after flashing the patch. Personal identifiers are
+# replaced with <...> placeholders.
+
+## USB / ADB
+USB: VID_0E8D&PID_201C  FriendlyName LX04
+adb devices -l ->
+  <serial>   device product:mi_lx04 model:LX04 device:mi_lx04
+
+## root
+adb shell id ->
+  uid=0(root) gid=0(root) groups=0(root),... context=u:r:su:s0
+adb shell su -c id ->
+  uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+adb root -> "adbd is already running as root"
+
+## properties
+ro.product.model            = LX04
+ro.build.version.release    = 8.1.0
+ro.secure                   = 0
+ro.adb.secure               = 0
+ro.debuggable               = 1
+persist.sys.usb.config      = adb
+ro.boot.slot_suffix         = _a
+ro.boot.verifiedbootstate   = orange
+ro.boot.veritymode          = enforcing
+
+## /adb_keys and prop.default (in the system partition, from the raw ext4)
+-rw-r--r-- 1 root root u:object_r:adb_keys_file:s0 2820 /adb_keys   (4 lines)
+-rw------- 1 root root u:object_r:system_file:s0    380 /system/etc/prop.default
+
+## Magisk
+magisk -v  -> 26.1:MAGISK:R
+magisk -V  -> 26100
+/sbin/magisk -> ./magisk32
+/data/adb exists (magisk, modules, post-fs-data.d, service.d, magisk.db)
+Magisk App: com.topjohnwu.magisk 26.1 (versionCode 26100)
+
+## SELinux
+getenforce -> Enforcing
+
+## Wi-Fi (configured via WifiConfigStore.xml, survives reboot)
+mWifiInfo SSID: <ssid>, BSSID: <bssid>, MAC: <mac>, Supplicant state: COMPLETED,
+            RSSI: ~-43, Link speed: 65Mbps, Frequency: 2462MHz, Net ID: 0
+wlan0 inet <ip>/24, default gw <gateway>
+ping <gateway> OK; ping 223.5.5.5 OK (0% loss)
+
+## Xiaomi account / device binding (小爱音箱 App, network provisioning)
+Account {name=<mi-id>, type=com.xiaomi}
+device online in cloud: hardware LX04, romVersion 2.42.112, name 小爱触屏音箱,
+                        presence online, miotDID=<did>
+foreground after binding: com.xiaomi.micolauncher IntroMovieActivity -> skip -> Launcher -> LockScreen
+
+## Voice wake verified
+logcat (after saying 小爱同学):
+  VpmService ... wakeupDataCallback: score=87.00, wakeup_cnt=3
+  MICO.speech ... {"name":"Wakeup","namespace":"SpeechWakeup",...,
+                  "wakeup_info":{"type":"wakeup_real","vendor":"horizon","word":"小爱同学"}}
+  MICO.latency ... "app.asr.recv.final", "app.nlp.recv.finish", "app.tts.recv.first.audio"
+  result: {"type":"success"}

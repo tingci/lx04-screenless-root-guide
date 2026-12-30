@@ -1,0 +1,93 @@
+[10:04:54] preflight: offline checks
+[10:04:54]   GPT ok: 27 parts, userdata len 0x43f80000 @0x9d000000
+[10:04:54] preflight OK
+[10:04:54] waiting for BROM device ...
+[10:05:13] BROM/Preloader detected: 0x0003
+Preloader - Status: Waiting for PreLoader VCOM, please reconnect mobile/iot device to brom mode
+Port - Device detected :)
+Preloader - Detected regular mode !
+Preloader - 	CPU:			MT8167/MT8516/MT8362()
+Preloader - 	HW version:		0x0
+Preloader - 	WDT:			0x10007000
+Preloader - 	Uart:			0x11005000
+Preloader - 	Brom payload addr:	0x100a00
+Preloader - 	DA payload addr:	0x201000
+Preloader - 	CQ_DMA addr:		0x10212c00
+Preloader - 	Var1:			0xcc
+Preloader - Disabling Watchdog...
+Preloader - HW code:			0x8167
+Preloader - Target config:		0xe5
+Preloader - 	SBC enabled:		True
+Preloader - 	SLA enabled:		False
+Preloader - 	DAA enabled:		True
+Preloader - 	SWJTAG enabled:		True
+Preloader - 	EPP_PARAM at 0x600 after EMMC_BOOT/SDMMC_BOOT:	False
+Preloader - 	Root cert required:	False
+Preloader - 	Mem read auth:		True
+Preloader - 	Mem write auth:		True
+Preloader - 	Cmd 0xC8 blocked:	True
+Preloader - Get Target info
+Preloader - BROM mode detected.
+Preloader - 	HW subcode:		0x8a00
+Preloader - 	HW Ver:			0xcb00
+Preloader - 	SW Ver:			0x1
+Preloader - ME_ID:			0A22690250F94C3F4AE2D03DE521ECF8
+Preloader - SOC_ID:			0000000000000000000000000000000000000000000000000000000000000000
+Preloader
+Preloader - [LIB]: [33mAuth file is required. Use --auth option.[0m
+DaHandler - Device is protected.
+DaHandler - Device is in BROM-Mode. Bypassing security.
+PLTools - Loading payload from mt8167_payload.bin, 0x264 bytes
+Exploitation - Kamakiri Run
+Exploitation - Done sending payload...
+PLTools - Successfully sent payload: D:\lx04\mtkclient\mtkclient\payloads\mt8167_payload.bin
+Port - Device detected :)
+DAXFlash - Uploading xflash stage 1 from MTK_DA_V5.bin
+XFlashExt - Patching da1 ...
+Mtk - Patched "Patched loader msg" in preloader
+Mtk - Patched "hash_check" in preloader
+Mtk - Patched "Patched loader msg" in preloader
+Mtk - Patched "get_vfy_policy" in preloader
+XFlashExt - Patching da2 ...
+XFlashExt - Security check patched
+XFlashExt - SBC patched to be disabled
+XFlashExt - Register read/write not allowed patched
+DAXFlash - Successfully uploaded stage 1, jumping ..
+Preloader - Jumping to 0x200000
+Preloader - Jumping to 0x200000: ok.
+DAXFlash - Successfully received DA sync
+DAXFlash - Sending emi data ...
+DAXFlash - DRAM setup passed.
+DAXFlash - Sending emi data succeeded.
+DAXFlash - Uploading stage 2...
+DAXFlash - Upload data was accepted. Jumping to stage 2...
+DAXFlash - Boot to succeeded.
+DAXFlash - Successfully uploaded stage 2
+DAXFlash - DA SLA is disabled
+DAXFlash - EMMC FWVer:      0x0
+DAXFlash - EMMC ID:         M62704
+DAXFlash - EMMC CID:        7001004d363237303401377c397a665b
+DAXFlash - EMMC Boot1 Size: 0x200000
+DAXFlash - EMMC Boot2 Size: 0x200000
+DAXFlash - EMMC GP1 Size:   0x0
+DAXFlash - EMMC GP2 Size:   0x0
+DAXFlash - EMMC GP3 Size:   0x0
+DAXFlash - EMMC GP4 Size:   0x0
+DAXFlash - EMMC RPMB Size:  0x80000
+DAXFlash - EMMC USER Size:  0xe2000000
+DAXFlash - Starting DA extensions ...
+DAXFlash - Extensions were accepted. Jumping to extensions...
+DAXFlash - Boot to succeeded.
+DAXFlash - DA Extensions successfully added at 0x4fff0000
+[10:05:19] connected + DA ready
+[10:05:19] flashsize=0xe2000000
+[10:05:20] current GPT partitions: 27, last=flashinfo
+[10:05:20] userdata @0x9d000000 len 0x43f80000
+[10:05:20] stage format: format userdata (FBE key lives in metadata, will be rebuilt on boot)
+DAXFlash - Formatting addr 0x9d000000 with length 0x43f80000, please standby....
+
+Done |██████████| 100.0% Erasing: (0x43F80000/0x43F80000),0.00 MB/s
+DAXFlash - Successsfully formatted addr 0x9d000000 with length 1140326400.
+[10:05:21]   userdata FORMAT OK
+[10:05:21] stage reset: shutdown (bootmode=0) -- unplug, wait 5s, replug without key
+[10:05:38] FORMAT-USERDATA DONE

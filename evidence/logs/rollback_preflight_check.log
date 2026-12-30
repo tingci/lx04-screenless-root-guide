@@ -1,0 +1,97 @@
+[03:11:59] preflight: checking rollback inputs
+[03:11:59]   gpt_primary_lx04.bin sha OK
+[03:11:59]   gpt_backup_lx04.bin sha OK
+[03:11:59]   boot_lx04_magisk_a.bin sha OK
+[03:11:59]   boot_lx04_magisk_b.bin sha OK
+[03:11:59]   seccfg_unlocked.bin: lock_state=3 OK
+[03:11:59]   26 partitions to write (skipping ['gpt', 'gpt_backup', 'userdata']), total 2527.5 MB
+[03:11:59] preflight OK
+[03:12:00] waiting for BROM device ...
+[03:13:26] BROM/Preloader detected: 0x0003
+[03:13:31] connected + DA ready
+[03:13:31] flashsize=0xe2000000
+[03:13:31] current GPT partitions: 26
+[03:13:31] stage GPT: write backup GPT
+[03:13:31]   backup GPT OK
+[03:13:31] stage GPT: write primary GPT
+[03:13:31]   primary GPT OK
+[03:13:32] new GPT partitions: 27, last=flashinfo
+[03:13:32] stage partitions: write 22 factory partitions
+[03:13:32] write boot_a @0x4dc0000 len 0x1000000 <- boot_lx04_magisk_a.bin
+[03:13:56]   OK
+[03:13:57] write boot_b @0x5dc0000 len 0x1000000 <- boot_lx04_magisk_b.bin
+[03:14:20]   OK
+[03:14:21] write dkb @0xad40000 len 0x200000 <- dkb.bin
+[03:14:24]   OK
+[03:14:24] write expdb @0x9640000 len 0xa00000 <- expdb.bin
+[03:14:38]   OK
+[03:14:39] write flashinfo @0xe0f80000 len 0x1000000 <- flashinfo.bin
+[03:15:03]   OK
+[03:15:04] write frp @0xa040000 len 0x100000 <- frp.bin
+[03:15:05]   OK
+[03:15:06] write kb @0xab40000 len 0x200000 <- kb.bin
+[03:15:09]   OK
+[03:15:10] write lk_a @0x4cc0000 len 0x80000 <- lk_a.bin
+[03:15:10]   OK
+[03:15:11] write lk_b @0x4d40000 len 0x80000 <- lk_b.bin
+[03:15:12]   OK
+[03:15:12] write logo @0x6e40000 len 0x800000 <- logo.bin
+[03:15:25]   OK
+[03:15:26] write metadata @0xaf40000 len 0x20c0000 <- metadata.bin
+[03:16:16]   OK
+[03:16:16] write odmdtbo_a @0x7640000 len 0x1000000 <- odmdtbo_a.bin
+[03:16:41]   OK
+[03:16:41] write odmdtbo_b @0x8640000 len 0x1000000 <- odmdtbo_b.bin
+[03:17:07]   OK
+[03:17:07] write persist @0x1c80000 len 0x3000000 <- persist.bin
+[03:18:21]   OK
+[03:18:22] write protect1 @0x880000 len 0xa00000 <- protect1.bin
+[03:18:37]   OK
+[03:18:38] write protect2 @0x1280000 len 0xa00000 <- protect2.bin
+[03:18:53]   OK
+[03:18:54] write system_a @0xd000000 len 0x38000000 <- system_a.bin
+[03:40:47]   OK
+[03:40:48] write system_b @0x45000000 len 0x38000000 <- system_b.bin
+[04:03:16]   OK
+[04:03:17] write tee_a @0xa140000 len 0x500000 <- tee_a.bin
+[04:03:24]   OK
+[04:03:25] write tee_b @0xa640000 len 0x500000 <- tee_b.bin
+[04:03:33]   OK
+[04:03:33] write vendor_a @0x7d000000 len 0x10000000 <- vendor_a.bin
+[04:10:09]   OK
+[04:10:09] write vendor_b @0x8d000000 len 0x10000000 <- vendor_b.bin
+[04:16:45]   OK
+[04:16:45] stage boot1: write preloader_boot1.bin
+[04:16:48]   boot1 OK
+[04:16:48] stage restore: proinfo / nvram / para
+[04:16:49] write proinfo @0x80000 len 0x300000 <- proinfo.bin
+[04:16:54]   OK
+[04:16:54] write nvram @0x380000 len 0x500000 <- nvram.bin
+[04:17:02]   OK
+[04:17:02] write para @0x6dc0000 len 0x80000 <- para.bin
+[04:17:03]   OK
+[04:17:03] stage seccfg: write unlocked seccfg (lock_state=3)
+[04:17:03] write seccfg @0x4c80000 len 0x40000 <- seccfg_unlocked.bin
+[04:17:04]   OK
+[04:17:04] stage verify: reading back key partition heads
+[04:17:04]   boot_a       head=414e44524f494421 OK
+[04:17:04]   boot_b       head=414e44524f494421 OK
+[13:33:20] preflight: checking rollback inputs
+[13:33:20]   gpt_primary_lx04.bin sha OK
+[13:33:20]   gpt_backup_lx04.bin sha OK
+[13:33:20]   boot_lx04_magisk_a.bin sha OK
+[13:33:20]   boot_lx04_magisk_b.bin sha OK
+[13:33:20]   seccfg_unlocked.bin: lock_state=3 OK
+[13:33:20]   26 partitions to write (skipping ['gpt', 'gpt_backup', 'userdata']), total 2527.5 MB
+[13:33:20] preflight OK
+[13:33:20] CHECK ONLY DONE (no device touched)
+[13:33:42] preflight: checking rollback inputs
+[13:33:42]   gpt_primary_lx04.bin sha OK
+[13:33:42]   gpt_backup_lx04.bin sha OK
+[13:33:42]   boot_lx04_magisk_a.bin sha OK
+[13:33:42]   boot_lx04_magisk_b.bin sha OK
+[13:33:42]   system block plan OK (7 ranges/slot)
+[13:33:42]   seccfg_unlocked.bin: lock_state=3 OK
+[13:33:42]   26 partitions to write (skipping ['gpt', 'gpt_backup', 'userdata']), total 2527.5 MB
+[13:33:42] preflight OK
+[13:33:42] CHECK ONLY DONE (no device touched)

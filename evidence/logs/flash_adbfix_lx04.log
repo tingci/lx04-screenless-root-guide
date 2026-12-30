@@ -1,0 +1,58 @@
+[10:43:33] preflight: checking boot + system patch files
+[10:43:33]   D:\lx04\rollback\magisk\fix4_ws_a\out.img sha OK
+[10:43:33]   D:\lx04\rollback\magisk\fix4_ws_b\out.img sha OK
+[10:43:33]   sys_a_patched.bin sha OK
+[10:43:34]   sys_b_patched.bin sha OK
+[10:43:34]   block plan OK (7 ranges/slot, 40960 bytes/slot)
+[10:43:34] preflight OK
+[10:43:34] waiting for BROM device (timeout 1800s) ...
+[10:44:39] BROM/Preloader detected: 0x0003
+[10:44:43] connected + DA ready
+[10:44:43] flashsize=0xe2000000
+[10:44:44] current GPT partitions: 27, last=flashinfo
+[10:44:44] stage 1: boot_a / boot_b
+[10:44:44] write boot_a @0x4dc0000 len 0x1000000 <- out.img
+[10:45:08]   OK
+[10:45:08] write boot_b @0x5dc0000 len 0x1000000 <- out.img
+[10:45:32]   OK
+[10:45:32] stage 2: system_a / system_b diff blocks (adb_keys + prop.default)
+[10:45:32] stage system_a: write 7 diff ranges at base 0xd000000
+[10:45:32] write system_a+0x0 @0xd000000 len 0x2000 <- sys_a_blk000000_2.bin
+[10:45:32]   OK
+[10:45:32] write system_a+0x39000 @0xd039000 len 0x3000 <- sys_a_blk000057_3.bin
+[10:45:32]   OK
+[10:45:32] write system_a+0x60000 @0xd060000 len 0x1000 <- sys_a_blk000096_1.bin
+[10:45:33]   OK
+[10:45:33] write system_a+0x7fff000 @0x14fff000 len 0x1000 <- sys_a_blk032767_1.bin
+[10:45:33]   OK
+[10:45:33] write system_a+0x8039000 @0x15039000 len 0x1000 <- sys_a_blk032825_1.bin
+[10:45:33]   OK
+[10:45:33] write system_a+0xfffe000 @0x1cffe000 len 0x1000 <- sys_a_blk065534_1.bin
+[10:45:33]   OK
+[10:45:33] write system_a+0x30000000 @0x3d000000 len 0x1000 <- sys_a_blk196608_1.bin
+[10:45:33]   OK
+[10:45:33] stage system_b: write 7 diff ranges at base 0x45000000
+[10:45:33] write system_b+0x0 @0x45000000 len 0x2000 <- sys_b_blk000000_2.bin
+[10:45:33]   OK
+[10:45:33] write system_b+0x39000 @0x45039000 len 0x3000 <- sys_b_blk000057_3.bin
+[10:45:33]   OK
+[10:45:33] write system_b+0x60000 @0x45060000 len 0x1000 <- sys_b_blk000096_1.bin
+[10:45:33]   OK
+[10:45:33] write system_b+0x7fff000 @0x4cfff000 len 0x1000 <- sys_b_blk032767_1.bin
+[10:45:33]   OK
+[10:45:33] write system_b+0x8039000 @0x4d039000 len 0x1000 <- sys_b_blk032825_1.bin
+[10:45:33]   OK
+[10:45:33] write system_b+0xfffe000 @0x54ffe000 len 0x1000 <- sys_b_blk065534_1.bin
+[10:45:33]   OK
+[10:45:33] write system_b+0x30000000 @0x75000000 len 0x1000 <- sys_b_blk196608_1.bin
+[10:45:33]   OK
+[10:45:33] stage reset: shutdown (bootmode=0) -- unplug, wait 5s, replug without key
+[10:45:50] FLASH-ADBFIX DONE
+[13:33:20] preflight: checking boot + system patch files
+[13:33:20]   D:\lx04\rollback\magisk\fix4_ws_a\out.img sha OK
+[13:33:20]   D:\lx04\rollback\magisk\fix4_ws_b\out.img sha OK
+[13:33:21]   sys_a_patched.bin sha OK
+[13:33:21]   sys_b_patched.bin sha OK
+[13:33:21]   block plan OK (7 ranges/slot, 40960 bytes/slot)
+[13:33:21] preflight OK
+[13:33:21] CHECK ONLY DONE (no device touched)

@@ -1,0 +1,13 @@
+[10:04:54] preflight: offline checks
+[10:04:54]   GPT ok: 27 parts, userdata len 0x43f80000 @0x9d000000
+[10:04:54] preflight OK
+[10:04:54] waiting for BROM device ...
+[10:05:13] BROM/Preloader detected: 0x0003
+[10:05:19] connected + DA ready
+[10:05:19] flashsize=0xe2000000
+[10:05:20] current GPT partitions: 27, last=flashinfo
+[10:05:20] userdata @0x9d000000 len 0x43f80000
+[10:05:20] stage format: format userdata (FBE key lives in metadata, will be rebuilt on boot)
+[10:05:21]   userdata FORMAT OK
+[10:05:21] stage reset: shutdown (bootmode=0) -- unplug, wait 5s, replug without key
+[10:05:38] FORMAT-USERDATA DONE

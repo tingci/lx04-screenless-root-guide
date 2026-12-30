@@ -1,0 +1,9 @@
+on early-init
+    setprop persist.sys.usb.config adb
+
+on boot
+    setprop persist.sys.usb.config adb
+    setprop sys.usb.config adb
+
+on property:sys.usb.config=adb && property:sys.usb.configfs=1
+    start adbd
