@@ -191,6 +191,7 @@ lx04-screenless-root-guide/
 │   ├── build_patch.py         从你的备份生成 boot + system 补丁（离线）
 │   ├── flash_patch.py         刷入补丁（单次 BROM）
 │   ├── format_userdata.py     只格式化 userdata
+│   ├── restore_para.py        只写回 para（OTA 切槽后切回完好槽）
 │   └── restore_stock.py       用备份恢复原厂
 ├── tools/
 │   ├── magisk/                Magisk 26.1 补丁工具（离线可用）
@@ -222,3 +223,5 @@ lx04-screenless-root-guide/
 - 本流程沿用“2.4GHz Wi‑Fi”限制：LX04 只支持 2.4GHz。
 - 屏幕花屏是硬件问题（回刷国行后依旧），本流程不修复屏幕，只是绕开它。
 - 生成的补丁里会带有你的 ADB 公钥；`backup/`、`build/` 只保留在本机即可（已在 `.gitignore` 中忽略）。
+- 系统联网后可能自动 OTA 更新并把活动槽切到 B（USB 会变回 MTP、ADB 断开）；刷好补丁后建议禁用系统更新：`adb shell pm disable-user --user 0 com.xiaomi.mico.romupdate` 和 `adb shell settings put global ota_disable_automatic_update 1`（详见 FAQ §10）。
+- 若 ADB 只出现几十秒就掉线（USB 变回 MTP），检查 `/data` 里持久化的 `persist.sys.usb.config` 是否为 `adb`；在 ADB 窗口内 `adb shell setprop persist.sys.usb.config adb` + `adb shell setprop sys.usb.config adb` 即可修复（详见 FAQ §9）。

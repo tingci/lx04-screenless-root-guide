@@ -52,7 +52,14 @@
 - 账号已绑定（`type=com.xiaomi`），设备在云端 `online`
 - 语音唤醒日志：`VpmService ... wakeupDataCallback: score=87.00`，`wakeup_info: type=wakeup_real, word=小爱同学`，对话流程 `result: success`
 
-## 5. 如何自己复现这些证据
+## 5. 后续事件（2027-01-01）：OTA 切槽 → 写回 para → 修回 USB 配置
+
+- 现象：原先正常的设备重启后 USB 变 MTP（`0E8D:2008`），`adb devices` 为空。
+- 只读检查（BROM，未写入）：`boot_a`/`system_a` 补丁完好（7/7 差异块匹配），`boot_b` 未知、`system_b` 0/7（OTA 写入的新系统），`para` 与备份差 2 字节（A/B 槽优先级被交换），`seccfg` 仍解锁。
+- 处理：写回 `backup/partitions/para.bin`（写前先保存当前 para）、切回 A 槽 → ADB+root 恢复；随后在 ADB 窗口内把 `persist.sys.usb.config` 从 `none` 改回 `adb`（此后 ADB 不再掉线）；禁用 `com.xiaomi.mico.romupdate` 并关闭 OTA 自动更新。
+- 证据：`evidence/logs/ota_recovery_2027-01-01.log`、`evidence/live_checks/device_final_state_2027-01-01.txt`。
+
+## 6. 如何自己复现这些证据
 
 ```powershell
 $adb = "tools\platform-tools\adb.exe"

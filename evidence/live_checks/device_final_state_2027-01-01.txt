@@ -1,0 +1,66 @@
+# 2027-01-01 LX04 OTA incident + recovery (redacted)
+
+Captured live over USB ADB / BROM. Personal identifiers replaced with <...>.
+
+## Initial state (after reboot)
+
+- `adb devices -l` -> empty
+- USB: LX04 (WPD / MTP) `0E8D:2008`
+- `ping <device-ip>` OK (Wi-Fi alive)
+- `adb connect <device-ip>:5555` -> refused (10061); no TCP port 1-10000 open; miIO none.
+
+## Read-only BROM check (no writes)
+
+- GPT: 27 partitions (proinfo .. flashinfo), system_a/system_b present
+- boot_a sha256 = 9E4ACCA74B1944D870CC930556140C70F698E5101A4A327FC3F31C3CB209C770 => MAGISK-PATCHED (fix4)
+- boot_b sha256 = BA88DADD1381A8A51F7274924E19C5F9350530E0E12940EFC219C025716EF765 => UNKNOWN
+  (not the backup boot_a/b, not fix4 -> looks like an OTA-updated boot)
+- seccfg sha256 = 7E0E05FC4F2D9C382379466CF7ED782CBCE3BCA10C5A19C8F16C536A1EAA7FF1 => UNLOCKED (lock_state=3)
+- para sha256 = F7F8BD75AC728A7E204356852521EFD6DF6CC7DB4B63A7FAFC5628F9414527E6 => DIFFERENT from stock backup
+  - only 2 bytes differ: 0x805-0x806 stock `df de` -> current `de df`
+  - (slot priority bytes: stock = A high, current = B high)
+- system_a 7 diff blocks: 7/7 match patched
+- system_b diff blocks: 0/7 match patched (system_b looks like OTA-updated ext4:
+  superblock free_blocks 57148->57166, free_inodes 54546->54548)
+
+## Root cause that was confirmed later (boot log capture)
+
+After writing stock `para` back and booting slot A:
+
+- `ro.boot.slot_suffix=_a`, `uid=0(root)`, `magisk -v` -> `26.1:MAGISK:R`, `/data` mounted, `/adb_keys` 2820 B (4 lines).
+- `sys.boot_completed` shortly became 1 and the device kept booting normally (not a crash loop).
+- Logcat (08:00:29): `UsbDeviceManager: Setting USB config to mtp` -> USB switched from adb to mtp
+  because the persisted `persist.sys.usb.config` in /data was `none` (property seen before the fix:
+  `getprop persist.sys.usb.config` -> `none`), overriding the patched `prop.default` value `adb`.
+- So ADB vanished ~decades of seconds after boot finished (adb window was short), device then
+  enumerated as MTP 0E8D:2008.
+
+## Fix steps applied
+
+1. `para` written back from stock backup (`df de` -> A slot priority), with pre-write backup
+   `logs/para_before_restore.bin` (sha F7F8... = OTA state).
+   -> device booted slot `_a`; ADB+root returned.
+2. During the short ADB window:
+   - `setprop persist.sys.usb.config adb` (persisted to /data)  -> getprop returns adb
+   - `setprop sys.usb.config adb`
+   - `sys.boot_completed=1` reached with ADB still connected; ADB stayed online.
+3. Disabled OTA:
+   - `pm disable-user --user 0 com.xiaomi.mico.romupdate` -> state disabled-user (enabled=3)
+   - `settings put global ota_disable_automatic_update 1` -> 1
+
+## Final verified state
+
+- `adb devices -l`: `<serial> device product:mi_lx04 model:LX04 device:mi_lx04`
+- USB: 0E8D:201C (ADB mode)
+- ro.boot.slot_suffix = _a
+- persist.sys.usb.config = adb ; sys.usb.config = adb ; sys.boot_completed = 1
+- adb shell id -> uid=0(root) ... context=u:r:su:s0
+- su -c id -> uid=0(root) ... context=u:r:magisk:s0
+- magisk -v = 26.1:MAGISK:R ; getenforce = Enforcing
+- ro.secure=0, ro.adb.secure=0, ro.debuggable=1
+- wlan0 inet <ip>/24 ; ping 223.5.5.5 OK
+- `pm list packages -d | grep romupdate` -> package:com.xiaomi.mico.romupdate (disabled)
+- `settings get global ota_disable_automatic_update` -> 1
+
+Note: Slot B remains an OTA-updated (unpatched) system. Do NOT write the old 7 system_b
+diff blocks into it (its ext4 metadata differs from the old stock backup).

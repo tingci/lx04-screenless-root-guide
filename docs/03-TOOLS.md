@@ -15,6 +15,7 @@
 | `flash_patch.py` | 单次 BROM 写入 boot_a/b + system 两槽的差异块 | 构建后 |
 | `format_userdata.py` | 只格式化 userdata（`/data` 挂不上时） | 开机无 Wi‑Fi/数据故障时 |
 | `restore_stock.py` | 用 `backup/` 写回原厂 GPT、分区、boot1/boot2 | 需要恢复/回退时 |
+| `restore_para.py` | 只写回 `para` 分区（boot 控制 / A/B 活动槽），切回完好的槽 | OTA 后 USB 变 MTP、ADB 消失时 |
 
 > 常用参数：`--base .` 指向仓库根目录（默认就是当前目录）。`--check` 为只做离线校验（有该选项的脚本）。
 
@@ -73,6 +74,8 @@
 | `logs/rollback_preflight_check.log` | 更新脚本后的离线预检输出 |
 | `ui_dumps/01_terms.xml`、`03_provision_download_app.xml`、`04_provision_activation.xml` | 界面结构（`uiautomator`）用于无屏点击 |
 | `live_checks/device_final_state.txt` | 最终实机校验结果汇总（脱敏） |
+| `live_checks/device_final_state_2027-01-01.txt` | OTA 切槽后恢复的实机状态（脱敏） |
+| `logs/ota_recovery_2027-01-01.log` | OTA 切槽 → 写回 para → 修 USB 配置 → 禁用 OTA 的过程日志 |
 
 > 日志里的编号/密钥等个人标识已替换为占位符；截图是系统帧缓冲画面，不含账号或网络名。
 

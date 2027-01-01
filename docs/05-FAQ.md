@@ -75,7 +75,45 @@
 - `screencap` 画面清晰说明系统渲染正常，问题在“帧缓冲→面板”这一段。
 - 换屏可解决；不换屏也可当无屏语音/ADB 设备用（本流程即是）。
 
-## 8. 其他
+## 8. 系统自动 OTA 后 ADB 消失（切到了未打补丁的 B 槽）
+
+**现象**：刷好补丁并正常使用一段时间后，某次开机 USB 变成 MTP（`0E8D:2008`），`adb devices` 为空。
+**原因**：系统联网后 `com.xiaomi.mico.romupdate` 自动下载并应用了 OTA 更新：它把新系统写进了 B 槽并把活动槽切到了 B，而 B 槽没有打 root/ADB 补丁（`boot_a/system_a` 仍完好）。
+**怎么确认**（进 BROM 只读，不改设备）：
+- 读 GPT（应为 27 分区）、`boot_a/b`、`seccfg`、`para` 与 system 两槽的 7 组差异块并比对哈希。
+- 典型结果：`boot_a` = Magisk 补丁版、`system_a` 7/7 匹配；`boot_b` 未知、`system_b` 0/7；`para` 与备份差 2 字节（原厂 `df de` → OTA 后 `de df`，即 A/B 槽优先级被交换）。
+- 也可用 mtkclient 只读读取这些分区后自行比对 SHA256（不要写入）；用 Python 时 DA 对象属性名是 `mtk.daloader`。
+
+**解决（不必整盘重刷）**：把 `para` 写回原厂备份，让设备从完好的 A 槽启动：
+```powershell
+py -3.12 scripts\restore_para.py --base . --check   # 离线检查
+py -3.12 scripts\restore_para.py --base .           # 进 BROM 后只写 para（512KB）
+```
+脚本会先把当前 `para` 存到 `logs/para_before_restore.bin`（可逆），写完回读校验，然后关机；之后拔线等 5 秒、不按键插回开机。
+> 不要用“把 B 槽也打上旧补丁块”的办法：B 槽的 `system_b` 已是 OTA 的新文件系统（超级块/位图/inode 表都变了），写旧版 7 组差异块会覆盖新元数据，可能损坏 B 槽文件系统。
+
+## 9. A 槽启动后 ADB 只出现几十秒就断开（USB 变回 MTP）
+
+**现象**：切回 A 槽后 `adb devices` 能短暂出现 `device`、`adb shell id` 也是 root，但几十秒后 ADB 断开，USB 变回 `0E8D:2008`；设备其实**不是崩溃重启**，日志里 `boot_complete` 正常、`UsbDeviceManager: Setting USB config to mtp`。
+**原因**：`/data` 里持久化的 `persist.sys.usb.config` 被写成了 `none`，覆盖了补丁 `prop.default` 里的 `adb`，系统启动完成后按默认切成 mtp，adbd 随之停止。
+**解决**：在 ADB 出现的窗口内把持久值改回 `adb`：
+```powershell
+adb shell setprop persist.sys.usb.config adb
+adb shell setprop sys.usb.config adb
+```
+改完 `getprop persist.sys.usb.config` 应为 `adb`，`sys.boot_completed=1` 后 ADB 不再掉线（无需格式化 `/data`）。
+
+## 10. 防止再次被 OTA 切槽 / 覆盖补丁
+
+恢复 ADB 后立即禁用系统更新组件并关闭自动更新（写入 `/data`，重启仍生效）：
+```powershell
+adb shell pm disable-user --user 0 com.xiaomi.mico.romupdate
+adb shell settings put global ota_disable_automatic_update 1
+```
+验证：`adb shell pm list packages -d | findstr romupdate`、`adb shell dumpsys package com.xiaomi.mico.romupdate | findstr enabled=`（应为 `enabled=3`，即 disabled-user）、`adb shell settings get global ota_disable_automatic_update`（应为 `1`）。
+> 仍建议保留备份：若以后重启进了 B 槽，按 §8 再写回 `para` 即可切回 A 槽。
+
+## 11. 其他
 
 - 不要同时运行两个 mtkclient。
 - 不要在刷写过程中拔线/断电。

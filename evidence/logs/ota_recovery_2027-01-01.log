@@ -1,0 +1,61 @@
+[2027-01-01] LX04 OTA slot-switch incident and recovery (redacted log)
+
+== 09:5x–10:4x initial checks ==
+adb devices -l -> (empty)
+USB -> LX04 WPD WID_0E8D&PID_2008 (MTP)
+ping <device-ip> OK; adb connect <device-ip>:5555 refused (10061)
+TCP 1-10000 on device: none open
+
+== 11:00–11:02 read-only BROM check (no writes) ==
+waiting for BROM ... BROM/Preloader detected: 0x0003
+connected + DA ready
+GPT partitions: 27 (proinfo .. flashinfo; system_a/system_b present)
+boot_a sha256=9E4ACCA74B1944D870CC930556140C70F698E5101A4A327FC3F31C3CB209C770 => MAGISK-PATCHED
+boot_b sha256=BA88DADD1381A8A51F7274924E19C5F9350530E0E12940EFC219C025716EF765 => UNKNOWN
+seccfg sha256=7E0E05FC4F2D9C382379466CF7ED782CBCE3BCA10C5A19C8F16C536A1EAA7FF1 => UNLOCKED (lock_state=3)
+para  sha256=F7F8BD75AC728A7E204356852521EFD6DF6CC7DB4B63A7FAFC5628F9414527E6 => DIFFERENT from stock backup
+system_a diff blocks: 7/7 match patched
+system_b diff blocks: 0/7 match patched
+para diff: 0x805-0x806 stock `df de` -> current `de df` (2 bytes)
+system_b ext4: free_blocks 57148->57166, free_inodes 54546->54548 (OTA-updated fs)
+
+== 12:00 write back stock para (single 512 KiB partition) ==
+current para saved -> logs/para_before_restore.bin (sha F7F8... = OTA state)
+write para <- backup/partitions/para.bin  OK
+read-back para sha OK (E2F938C80D2070A9...)
+shutdown (bootmode=0)
+
+== 12:00–13:40 boot to slot A and short ADB windows ==
+after normal boot: adb devices -> device; ro.boot.slot_suffix=_a; id -> uid=0(root)
+ADB disappeared ~tens of seconds after boot; USB back to 0E8D:2008
+== 12:04 read para again (read-only) ==
+para sha256 = E2F938C80D2070A9193A07270DE9195E650DFF9A215829D5DB1639A1D52717FD (stock, A high)
+=> para was not reverted by system; not an OTA slot flip.
+
+== 13:36 log capture during ADB window (watch_boot5, slot A) ==
+logcat has boot_complete at 08:00:29.020, then:
+08:00:29.060 484 546 I UsbDeviceManager: Setting USB config to mtp
+setprop persist.sys.usb.config before fix -> none
+sys.boot_completed -> (empty while adb window), later 1
+(no crash/reboot in dmesg; system booted normally)
+
+== 13:40:29–13:40:36 fix ==
+setprop persist.sys.usb.config adb -> rc 0; getprop => adb
+setprop sys.usb.config adb -> rc 0
+adb=True boot_completed=1 sys.usb=adb persist.usb=adb  (ADB stayed connected)
+
+== 13:41 disable OTA ==
+pm disable-user --user 0 com.xiaomi.mico.romupdate -> new state: disabled-user
+settings put global ota_disable_automatic_update 1 -> 1
+dumpsys package com.xiaomi.mico.romupdate enabled=3 (disabled-user)
+
+== 13:41–13:46 final verification ==
+adb devices -l: <serial> device product:mi_lx04 model:LX04 device:mi_lx04
+USB: 0E8D:201C (ADB)
+slot_suffix=_a; persist.sys.usb.config=adb; sys.usb.config=adb; sys.boot_completed=1
+id: uid=0(root) ... context=u:r:su:s0 ; su -c id -> u:r:magisk:s0
+magisk -v: 26.1:MAGISK:R ; getenforce: Enforcing
+ro.secure=0 / ro.adb.secure=0 / ro.debuggable=1
+wlan0 inet <ip>/24 ; ping 223.5.5.5 0% loss
+pm list packages -d | grep romupdate -> package:com.xiaomi.mico.romupdate
+settings get global ota_disable_automatic_update -> 1

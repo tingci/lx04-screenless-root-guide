@@ -61,3 +61,11 @@
 - `ro.secure=0/ro.adb.secure=0/ro.debuggable=1/persist.sys.usb.config=adb`。
 - 语音唤醒：日志里 `VpmService ... wakeupDataCallback: score=...`、`SpeechWakeup` 中存在 `wakeup_info: word=小爱同学`，随后音频/TTS 流程 `success`。
 - 屏幕在回刷国行后仍然花屏 → **硬件问题**。
+
+## 7. 后续维护：防 OTA 与恢复
+
+- 设备联网后系统会自动 OTA 更新，把新系统写进 B 槽并切到 B 槽启动；B 槽没有补丁，于是 USB 变回 MTP、ADB 消失（`boot_a`/`system_a` 补丁仍在）。
+- 确认与恢复：只读比对哈希后，用 `scripts/restore_para.py` 把 `para` 写回原厂值，切回完好的 A 槽（无需整盘重刷）。
+- 切回 A 槽后若 ADB 只出现几十秒就断开：`/data` 里持久化的 `persist.sys.usb.config` 成了 `none`，在 ADB 窗口内 `setprop persist.sys.usb.config adb` 即可修复（详见 FAQ §8–§10）。
+- 恢复后建议禁用 OTA：`pm disable-user --user 0 com.xiaomi.mico.romupdate` 并设置 `ota_disable_automatic_update=1`。
+

@@ -45,6 +45,23 @@ py -3.12 scripts\restore_stock.py --base .
 - 重新刷补丁后，如果 `/data` 挂不上：`py -3.12 scripts\format_userdata.py --base .`（只格式化 userdata）。
 - 这是“保留 root、清空用户数据”的组合，适合系统能起但用户数据不兼容的情况。
 
-## 6. 备份文件的安全
+## 6. 只恢复 `para`（OTA 把活动槽切到 B 后切回 A 槽）
+
+如果只是“系统自动 OTA 更新后 USB 变回 MTP、`adb devices` 为空，但 A 槽补丁（`boot_a` 与 `system_a` 的 7 组差异块）仍在”，不需要整盘恢复，也**不要**把旧补丁块写进 B 槽：
+
+```powershell
+py -3.12 scripts\restore_para.py --base . --check   # 离线检查（需要 backup/partitions/para.bin）
+py -3.12 scripts\restore_para.py --base .           # 进 BROM 后只写 para（512KB）
+```
+
+脚本行为（单次 BROM）：
+1. 先读当前 `para` 存到 `logs/para_before_restore.bin`（可逆）；
+2. 写入 `backup/partitions/para.bin`；
+3. 回读并校验 SHA256；
+4. 关机。之后拔线等 5 秒、不按键插回开机（应启动到完好的 A 槽）。
+
+> 若切回 A 槽后 ADB 只出现几十秒就断开（`UsbDeviceManager: Setting USB config to mtp`、`persist.sys.usb.config=none`），在 ADB 窗口内执行 `adb shell setprop persist.sys.usb.config adb` 与 `setprop sys.usb.config adb`；并禁用 `com.xiaomi.mico.romupdate` / 设置 `ota_disable_automatic_update=1`（见 FAQ §8–§10）。
+
+## 7. 备份文件的安全
 
 - `backup/` 含你设备的唯一数据（`proinfo`/`nvram`/`seccfg` 等），请自己妥善保存一份副本，别丢失。
